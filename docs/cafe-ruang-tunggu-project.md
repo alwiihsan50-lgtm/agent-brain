@@ -461,3 +461,31 @@ Web 1.20.1 live; helper 1.2.0 via CI. Lima item:
   9159fca (Vercel), CI helper 1.2.0 (versionCode 3).
 - Verifikasi produksi: header CSP/HSTS/XFO aktif, config 1.20.1, CORS benar.
 - **Belum**: konfirmasi USER; uji fisik Bluetooth (printer belum dibeli).
+
+## 21. Hardening pass-2: otorisasi & injection (29 Nov, commit 6b0bc6a/a73e5b2 — SIAP REVIEW)
+
+Audit keamanan lanjutan (konfirmasi USER 29 Nov, "kerjakan semua, #4 batasi").
+Web 1.20.2 live; migrasi 20261129000000 diterapkan; staff-admin deploy ulang.
+
+- **HIGH orders fraud**: GRANT ALL + RLS peran membuat waiter/dapur bisa PATCH
+  total/metode_bayar (terkonfirmasi has_column_privilege=true). Fix: REVOKE ALL
+  + SELECT + UPDATE per-kolom (struk_dicetak,minta_struk,status_makanan,
+  status_minuman); finansial hanya via RPC definer; cabut INSERT/DELETE/TRUNCATE.
+  Uji produksi: waiter & kasir PATCH total → 403; alur dapur/struk OK.
+- **#4 print_jobs**: UPDATE dibatasi owner/owner_makanan/kasir; trigger
+  guard_print_jobs + kolom diklaim_oleh (hanya pengklaim selesai, hanya peminta
+  batal). Uji: waiter update → 0 baris; kasir klaim+selesai OK. Helper wajib
+  login kasir/owner.
+- **menu** constraint harga 0-10Jt & nama 2-80; **bucket menu-foto** MIME gambar
+  + 2MB; **ganti sandi wajib sandi lama** (re-auth) + field sandiLama.
+- **Injection pass-1**: csvCell anti formula CSV (3 ekspor, angka murni tetap);
+  UUID staff-admin (uji id jahat → 400); esc(src) foto menu.
+- Bukti: 7/7 uji fungsional otorisasi, 4/4 uji UUID, csvCell 11 kasus lulus,
+  relayIT lulus (kasir), Playwright CSP 0 pelanggaran (login/menu/install/offline).
+- **Efek samping uji**: relayIT memproses SEMUA pending → ikut mengonsumsi 4 job
+  asli USER (order 586 "Sumanto"). Sudah DIPULIHKAN faithful: job 19-22 kembali
+  pending, order 586 struk_dicetak=false/minta_struk=true, dummy 12 false/false,
+  job uji 23/24 dihapus, trigger guard aktif kembali (tgenabled=O).
+- Pelajaran: relayIT jangan dijalankan saat ada job pending asli (kompensasi
+  memproses semua). Snapshot skema di-dump ulang pasca-migrasi.
+- **Belum**: konfirmasi USER. Mode review (#3 pass-1) tetap sampai launch.
