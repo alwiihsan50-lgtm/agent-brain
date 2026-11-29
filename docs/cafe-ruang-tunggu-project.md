@@ -642,3 +642,18 @@ terlalu memanjang ke samping; buat kecil dan simpel aja atau drop down".
 - Pelajaran UX: iterasi tampilan dgn USER cepat via screenshot tailshare;
   full-width field di HP terasa "memanjang" — chip kompak + picker native
   lebih disukai daripada kotak input lebar.
+
+## 27. Chip tanggal konsisten semua tab (29 Nov, commit 1887d3d, web 1.22.4)
+
+USER: "tab pesanan uda bagus. yang di tab closing masih jelek." Samakan:
+- Helper dateChipHtml(id, value, pre, aria) — satu pola chip utk Pesanan,
+  Closing, Evaluasi custom, Jejak custom. Rentang pakai prefiks muted
+  "Dari"/"Sampai" di dalam chip (170/190px, muat sebaris di 390px+).
+- Closing kini max=today (sebelumnya tanpa max).
+- CSS mati .field-inline & .date-input dihapus seluruhnya (basis, media
+  760px, pointer:coarse, eval-dates) — akar bug 1.22.2 adalah aturan
+  generik bocor ke tipe input lain; setelah konversi chip tidak ada
+  pemakai lagi, jadi dibersihkan agar tidak terulang.
+- Uji 40/40 Playwright sentuh 390/414/430 (kasir pesanan/closing/batal;
+  owner evaluasi/jejak custom), 0 CSP; bukti visual
+  /tmp/opencode/fix_tanggal_eval_414.png.
