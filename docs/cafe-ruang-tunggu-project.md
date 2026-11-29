@@ -548,3 +548,26 @@ asuransi. Target sentuh tetap 50px. Uji emulasi sentuh 360/390/414/430:
 sebelum 430 overflow 10px, sesudah 0; 17/17 cek + 0 CSP; tablet sidebar
 tak terpengaruh. Pelajaran: uji UI HP wajib has_touch/is_mobile (pointer:
 coarse) — headless pointer:fine melewatkan aturan sentuh.
+
+## 23. Fitur edit order waiter/kasir (29 Nov, commit eafd940, web 1.22.0, migrasi 20261129010000)
+
+Permintaan USER: "untuk makanan yang belum diproses dapur, buatkan fitur
+edit untuk waiter dan kasir". Implementasi per-kategori (bukan per-order):
+kategori status 'baru' boleh diedit; yang sudah diproses terkunci di server.
+- RPC edit_order SECURITY DEFINER: validasi peran (kasir/waiter), order
+  batal/selesai ditolak, validasi item ala buat_order, total hitung ulang
+  server, ganti item hanya kategori editable, kategori kosong → null,
+  struk lama batal (struk_dicetak=false + minta_struk=true bila tercetak),
+  job print pending cancelled (guard_print_jobs mengizinkan via marker GUC).
+- Audit: fn_audit cabang baru 'order.edit' via set_config('app.order_edit',
+  ringkasan, true) — satu aksi jelas + chat sistem; detail item.* tetap.
+- UI: tombol Edit kartu Pesanan; sheet edit (stepper, baris terkunci ikon
+  kunci, cari+tambah menu, catatan, total live, fokus dipertahankan);
+  label/ikon Jejak 'Edit order'; back native menutup sheet.
+- Uji: 16/16 RPC produksi + 11/11 UI Playwright (simpan nyata via UI pada
+  dummy) + 0 CSP. Data uji: order dummy 588/589/590 dibatalkan faithful
+  (kategori diproses dikembalikan 'baru' dulu lewat kasir karena batal_order
+  menolak order diproses — perilaku server benar), job uji 26 dihapus.
+  Sisa job relay = 19-22 + 25 (25 = aktivitas asli USER Budi 29 Nov pagi).
+- Pelajaran: cleanup order uji yang sudah diproses dapur tidak bisa langsung
+  batal_order — kembalikan kategori ke 'baru' via PATCH kasir dulu.
