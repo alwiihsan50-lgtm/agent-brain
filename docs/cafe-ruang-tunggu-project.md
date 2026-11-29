@@ -536,3 +536,15 @@ USER minta sisir label lain juga. Perubahan murni tampilan (nilai DB tetap):
   dgn status order Selesai), empty text generik (barista tidak "memasak").
 - CSV Closing kolom Status ikut dipetakan ke label.
 - Uji 8/8 UI Playwright incl. layout 360px tanpa overflow; 0 CSP.
+
+### 22.4 Nav bawah owner terpotong di HP besar (29 Nov, commit ffd172c, web 1.21.3)
+
+Screenshot USER (TailShare IMG_6757): tombol "Jejak" di nav bawah terpotong
+di tepi kanan iPhone kelas 414-430pt. Akar: pointer:coarse min-width 72px
+x 6 tab owner = 432px; perbaikan lama max-width:400px (komentar usang
+"5 tab", web 1.13.0) tidak mencakup 414-430px. Fix CSS: breakpoint 480px
+(tombol flex:1 min-width:0), label nav nowrap+ellipsis+max-width sbg
+asuransi. Target sentuh tetap 50px. Uji emulasi sentuh 360/390/414/430:
+sebelum 430 overflow 10px, sesudah 0; 17/17 cek + 0 CSP; tablet sidebar
+tak terpengaruh. Pelajaran: uji UI HP wajib has_touch/is_mobile (pointer:
+coarse) — headless pointer:fine melewatkan aturan sentuh.
