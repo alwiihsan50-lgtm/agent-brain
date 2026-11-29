@@ -604,3 +604,23 @@ bersihkan jejak uji (mode review), TANPA footer struk tambahan.
   signage/pemberitahuan langsung (bukan footer struk).
 - Uji: 19/19 guard RPC produksi (2 run stabil, tanpa flake), 9/9 regresi
   UI read-only Playwright, 0 CSP. Snapshot skema dump ulang (rev. 1.22.1).
+
+## 25. Fix tampilan pemilih tanggal HP + hapus teks omzet sheet batal (29 Nov, commit cb0ae27, web 1.22.2)
+
+Foto USER IMG_6758 (tailshare): kotak TANGGAL tab Pesanan menampilkan
+"27 Nov 2026" bertumpuk 3 baris terpotong di iPhone. Akar masalah:
+`.field-inline input` (style kolom angka 76px, center, bold) ikut mengenai
+input type=date; di HP `.head-actions .field-inline input{width:70px}`
+(spesifisitas 0,2,1) menang atas `.field-inline .date-input{width:150px}`
+(0,2,0) -> iOS wrap teks tanggal & clip di tinggi 42px.
+- Fix: style kolom angka dibatasi `:not(.date-input)`; di HP field-inline
+  flex-basis 160px (baris sendiri bila seg tidak muat) + date-input
+  width:100% min-width:150px rata kiri. Closing ikut sehat.
+- Sheet batal: kalimat "Order yang dibatalkan tidak masuk omzet dan dapur
+  diberi tahu." dihapus (permintaan USER); info order #/meja/nama tetap.
+  Label "tidak masuk omzet" di seksi Closing TETAP (bukan yang diminta).
+- Uji 18/18 Playwright sentuh 390/414/430px + 0 CSP; screenshot bukti
+  /tmp/opencode/fix_tanggal_414.png.
+- Pelajaran CSS: aturan elemen generik di dalam komponen (.field-inline
+  input) mudah bocor ke tipe input lain; batasi dengan :not() atau kelas
+  eksplisit sejak awal, dan cek spesifisitas antar media query.
