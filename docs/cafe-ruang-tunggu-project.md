@@ -657,3 +657,20 @@ USER: "tab pesanan uda bagus. yang di tab closing masih jelek." Samakan:
 - Uji 40/40 Playwright sentuh 390/414/430 (kasir pesanan/closing/batal;
   owner evaluasi/jejak custom), 0 CSP; bukti visual
   /tmp/opencode/fix_tanggal_eval_414.png.
+
+## 28. Kelola menu 2 box: hapus tandai-habis owner + gabung nonaktif/hapus (29 Nov, commit e33b501, web 1.22.5)
+
+Foto USER IMG_6760 (4 box aksi menu dilingkari): "hapus opsi tandai habis
+oleh owner; gabung box nonaktifkan dan hapus ... hanya tersisa 2 box".
+- menuCard owner/owner_makanan: [Edit] + [Nonaktif / Hapus] (nonaktif:
+  [Aktif / Hapus]); habis-toggle owner dihapus. Badge Habis tetap info.
+- Sheet #menuActSheet (pola batalSheet): dua opsi bertumpuk + keterangan
+  + Batal; toggle tanpa confirm native (sheet sudah eksplisit), delete
+  tetap confirm native (pengaman permanen). Back/Escape/logout menutup.
+- Stok dapur TIDAK berubah: tandai habis tetap wewenang dapur kategori.
+- PELAJARAN scope: menuScope() owner = 'minuman', owner_makanan =
+  'makanan' (owner minuman = owner utama). Uji UI menu harus memakai
+  kategori sesuai scope peran login, kalau tidak kartu tak muncul di grid.
+- Uji 14/14 end-to-end sentuh 414px: dummy menu minuman dibuat via REST
+  owner -> nonaktif -> aktifkan -> hapus permanen via sheet (cleanup =
+  jalur uji sendiri); dapur habis-toggle tetap ada; 0 CSP.
