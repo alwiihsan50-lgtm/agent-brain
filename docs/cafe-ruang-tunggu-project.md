@@ -571,3 +571,36 @@ kategori status 'baru' boleh diedit; yang sudah diproses terkunci di server.
   Sisa job relay = 19-22 + 25 (25 = aktivitas asli USER Budi 29 Nov pagi).
 - Pelajaran: cleanup order uji yang sudah diproses dapur tidak bisa langsung
   batal_order — kembalikan kategori ke 'baru' via PATCH kasir dulu.
+
+## 24. Anti-fraud: hapus edit order + guard status + kunci-struk (29 Nov, commit e598c49, web 1.22.1, migrasi 20261129020000 + 20261129030000)
+
+Audit alur kecurangan (permintaan USER) menemukan: (1) fitur edit 1.22.0
+membuka jendela skimming tunai sebelum dapur proses; (2) status kategori
+bisa dimanipulasi waiter/kasir via API (revert diproses->baru, batal
+sebagian setelah diproses, tandai siap tanpa dapur) — tanpa guard transisi;
+(3) batal setelah struk tercetak = skimming tunai. Keputusan USER: hapus
+fitur edit (ganti SOP konfirmasi ulang), kerjakan guard + kunci-struk,
+bersihkan jejak uji (mode review), TANPA footer struk tambahan.
+- Rollback UI edit penuh; label Jejak 'Edit order' tetap untuk audit historis.
+- Migrasi 020000: drop edit_order; guard v1 (marker GUC); batal_order
+  kunci-struk. Migrasi 030000: guard v2 TANPA GUC.
+- PELAJARAN BESAR: marker GUC transaksi-lokal (set_config ..., true)
+  ternyata terbaca lintas sesi pooler pada sebagian backend Supabase ->
+  guard v1 lolos tanpa sengaja (uji pertama 13/19, hasil flaky antar-run).
+  Jangan andalkan GUC untuk pengecualian keamanan di lingkungan pooler;
+  pakai data baris + grant kolom. Guard v2: null->baru hanya bila item
+  kategori sudah ada; ->batal hanya bila dibatalkan_oleh terisi (kolom di
+  luar grant klien, hanya RPC batal_order yang menulis); maju per peran
+  dapur kategori terkait / waiter-kasir antar; mundur hanya owner.
+- Kunci-struk: batal_order menolak struk_dicetak=true; refund = owner manual.
+- Cleanup (konfirmasi USER): order dummy uji 588-604 + items + audit_log +
+  messages audit dihapus terarah (trigger audit disable sesaat lalu
+  enable kembali, diverifikasi); 4 baris artefak relayIT 28 Nov pada
+  586/12 ikut dibersihkan. Data USER utuh; 586 'diproses' adalah aksi
+  dapur USER sendiri 29 Nov 10:08 WIB. Job pending tersisa = milik USER
+  (19-22, 25). Dummy% bawaan review tidak disentuh.
+- docs/SOP-KASIR.md: konfirmasi ulang sebelum cetak struk & kirim dapur;
+  struk keluar = transaksi final; kebijakan "tanpa struk = gratis" via
+  signage/pemberitahuan langsung (bukan footer struk).
+- Uji: 19/19 guard RPC produksi (2 run stabil, tanpa flake), 9/9 regresi
+  UI read-only Playwright, 0 CSP. Snapshot skema dump ulang (rev. 1.22.1).
