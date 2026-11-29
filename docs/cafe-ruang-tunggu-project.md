@@ -624,3 +624,21 @@ input type=date; di HP `.head-actions .field-inline input{width:70px}`
 - Pelajaran CSS: aturan elemen generik di dalam komponen (.field-inline
   input) mudah bocor ke tipe input lain; batasi dengan :not() atau kelas
   eksplisit sejak awal, dan cek spesifisitas antar media query.
+
+## 26. Chip tanggal kompak + picker native (29 Nov, commit 08536ee, web 1.22.3)
+
+Umpan balik USER atas 1.22.2: kotak tanggal full-width "masih jelek dan
+terlalu memanjang ke samping; buat kecil dan simpel aja atau drop down".
+- Solusi: chip 140px (ikon kalender + "29 Nov 2026" + chevron) menggantikan
+  field-inline+label; input type=date transparan (opacity:0, inset:0)
+  menutupi chip -> ketukan membuka picker native (wheel iOS/kalender
+  Android) = pengalaman dropdown tanpa panel kustom; max=today tetap.
+  Pola overlay ini reusable untuk picker kompak lain.
+- Chip flex:0 0 auto (tidak melar); seg filter wrap di bawah bila sempit.
+  Ikon sprite baru: i-calendar, i-chev. Focus-within ring utk keyboard.
+- Closing tetap date-input biasa (tidak dikeluhkan USER).
+- Uji 27/27 Playwright sentuh 390/414/430px + 0 CSP; bukti visual
+  /tmp/opencode/fix_tanggal_414.png (chip kecil di atas seg filter).
+- Pelajaran UX: iterasi tampilan dgn USER cepat via screenshot tailshare;
+  full-width field di HP terasa "memanjang" — chip kompak + picker native
+  lebih disukai daripada kotak input lebar.
