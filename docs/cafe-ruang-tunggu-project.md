@@ -510,3 +510,16 @@ USER pilih Opsi A+ (pemilih tanggal di Pesanan + tab Pesanan read-only dapur).
   8/8 UI Playwright (dapur+waiter, 0 tombol aksi dapur), 0 pelanggaran CSP.
 - Antrean dapur TETAP hari-ini (untuk kerja aktif). Data tidak diubah sama
   sekali (murni fitur baca). Tidak perlu migrasi DB.
+
+### 22.1 Susulan 1.21.1: order aktif lampau tetap tampil hari ini (commit f416c7e)
+
+Laporan USER setelah 1.21.0: order Sumanto #586 (dibuat 28 Nov, masih
+status 'baru') tidak terlihat di tanggal hari ini — filter murni tanggal
+dibuat membuat order AKTIF ikut hilang saat berganti hari. Fix:
+- Pesanan tanggal=hari ini: or(dibuat hari ini, status bukan selesai/batal);
+  riwayat tanggal lampau tetap murni per tanggal.
+- Antrean dapur ikut order aktif lampau; selesai lampau tidak membanjiri.
+- Badge (semua peran): order aktif dari hari mana pun.
+- Kartu/tiket order lampau diberi label tanggal; timer dapur "N hari" >= 24 jam.
+- Data diverifikasi aman dulu: semua order lampau selesai/batal kecuali #586.
+- Uji: 6/6 query produksi + 9/9 UI Playwright + 0 CSP. Web 1.21.1 live.
