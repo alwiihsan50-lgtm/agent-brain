@@ -489,3 +489,24 @@ Web 1.20.2 live; migrasi 20261129000000 diterapkan; staff-admin deploy ulang.
 - Pelajaran: relayIT jangan dijalankan saat ada job pending asli (kompensasi
   memproses semua). Snapshot skema di-dump ulang pasca-migrasi.
 - **Belum**: konfirmasi USER. Mode review (#3 pass-1) tetap sampai launch.
+
+## 22. Riwayat pesanan per tanggal — A+ (29 Nov, commit ac7c9a8, web 1.21.0)
+
+Keluhan USER: "semua staff gak bisa lihat pesanan yang selesai kemarin".
+Investigasi: bukan bug/RLS/hardening — tab Pesanan & Antrean memang hanya
+query order DIBUAT hari ini (gte day0()). Riwayat hanya ada di Closing
+(kasir/owner); waiter/dapur tidak punya jalur riwayat sama sekali.
+USER pilih Opsi A+ (pemilih tanggal di Pesanan + tab Pesanan read-only dapur).
+
+- Tab Pesanan: input tanggal (default hari ini, max hari ini), query rentang
+  gte/lt pola Closing. Berlaku untuk kasir/waiter/owner/dapur.
+- TABS dapur_makanan & dapur_minuman + 'pesanan' (setelah antrean; home tetap
+  antrean). Read-only otomatis: tombol aksi sudah gated peran (waiter/kasir).
+- Badge dapur saat lihat riwayat: count server order_items!inner(kategori),
+  karena state.orders berisi data lampau. Realtime tidak reload tampilan
+  riwayat (badge tetap refresh).
+- CSS .field-inline .date-input 150px desktop (memperbaiki Closing juga).
+- Uji: 5/5 query produksi token dapur (24 order kemarin termasuk #586),
+  8/8 UI Playwright (dapur+waiter, 0 tombol aksi dapur), 0 pelanggaran CSP.
+- Antrean dapur TETAP hari-ini (untuk kerja aktif). Data tidak diubah sama
+  sekali (murni fitur baca). Tidak perlu migrasi DB.

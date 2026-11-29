@@ -35,11 +35,13 @@ Repositori ini adalah sistem memori terpusat (*Shared Memory System*) dan tempat
 | **Torrent PC Suite** | `Port 6801` (RPC) & `6888` (Web UI) | 🟢 Live | Sentralisasi torrent eksklusif PC (`cari-film` / `pc-torrent` / Web App). Akses via Tailscale. |
 | **MT5 MCP Server** | `mcp-mt5` / `mcp_config.json` | 🟢 Terpasang | Integrasi native MetaTrader 5 dengan Antigravity AI (`agy`): cek akun, posisi, analisa SMC M5, dan emergency close. |
 | **Vibe-Trading AI Workspace** | `Port 8899` / `localhost:8899` | 🟢 Live (Systemd) | Quantitative financial research & multi-agent trading workspace (HKUDS): 306 QuantLib math functions, 478 Alpha Zoo, 29 data loaders, React 19 UI, terintegrasi AGY Bridge Port 5050. |
-| **Cafe Ruang Tunggu POS** | `cafe-ruang-tunggu.vercel.app` | 🟢 Live | POS kafe + antrean + kelola menu owner; PWA + APK Android Capacitor (`com.ruangtunggu.cafe`) + push FCM/Web Push. Web live **1.20.2** (hardening pra-launch 2 pass: CSP+header, CORS, watchdog job yatim, token relay terenkripsi, snapshot skema; anti CSV/injection UUID, orders dikunci per-kolom anti-fraud, print_jobs dibatasi, menu constraint, sandi lama — commit 6b0bc6a/a73e5b2, SIAP REVIEW USER 29 Nov). APK utama 1.1.0; **RT Print Helper 1.2.0** (3) di tablet kasir (Bluetooth SPP ESC/POS 58/80mm + relay cloud print_jobs; 34/34 uji JVM; uji fisik menunggu printer dibeli). Lokal: `D:\Projects\cafe-ruang-tunggu`. |
+| **Cafe Ruang Tunggu POS** | `cafe-ruang-tunggu.vercel.app` | 🟢 Live | POS kafe + antrean + kelola menu owner; PWA + APK Android Capacitor (`com.ruangtunggu.cafe`) + push FCM/Web Push. Web live **1.21.0** (riwayat pesanan per tanggal utk semua peran + tab Pesanan read-only dapur, commit ac7c9a8; hardening pra-launch 2 pass: CSP+header, CORS, watchdog job yatim, token relay terenkripsi, snapshot skema; anti CSV/injection UUID, orders dikunci per-kolom anti-fraud, print_jobs dibatasi, menu constraint, sandi lama — commit 6b0bc6a/a73e5b2, SIAP REVIEW USER 29 Nov). APK utama 1.1.0; **RT Print Helper 1.2.0** (3) di tablet kasir (Bluetooth SPP ESC/POS 58/80mm + relay cloud print_jobs; 34/34 uji JVM; uji fisik menunggu printer dibeli). Lokal: `D:\Projects\cafe-ruang-tunggu`. |
 
 ---
 
 ## 🚀 Status Tugas Aktif (Work in Progress)
+
+- [ ] **Cafe: riwayat pesanan per tanggal (Opsi A+, permintaan USER 29 Nov) — pemilih tanggal di tab Pesanan (semua peran) + tab Pesanan read-only utk dapur; badge dapur via count server saat lihat riwayat; web 1.21.0 live commit ac7c9a8; 5/5 query produksi + 8/8 UI Playwright + 0 CSP. SIAP REVIEW USER**
 
 - [ ] **Cafe hardening pra-launch 2 PASS selesai & live (konfirmasi USER 28–29 Nov, kecuali #3 mode review ditunda ke launch): pass-1 watchdog job yatim + token relay terenkripsi + snapshot skema + CSP/header + CORS; pass-2 anti CSV/injection UUID + esc src, orders dikunci per-kolom (anti-fraud HIGH), print_jobs #4 dibatasi (guard+diklaim_oleh), menu constraint, MIME bucket, ganti sandi wajib sandi lama. Web 1.20.2, migrasi 20261129000000, helper 1.2.0. SIAP REVIEW USER**
 
@@ -72,6 +74,6 @@ Repositori ini adalah sistem memori terpusat (*Shared Memory System*) dan tempat
 ---
 
 **Last Updated By:** Antigravity (Gemini 3.8 Flash)
-**Last Updated At:** 2026-11-29 03:49 WIB
+**Last Updated At:** 2026-11-29 09:15 WIB
 
 
