@@ -523,3 +523,16 @@ dibuat membuat order AKTIF ikut hilang saat berganti hari. Fix:
 - Kartu/tiket order lampau diberi label tanggal; timer dapur "N hari" >= 24 jam.
 - Data diverifikasi aman dulu: semua order lampau selesai/batal kecuali #586.
 - Uji: 6/6 query produksi + 9/9 UI Playwright + 0 CSP. Web 1.21.1 live.
+
+### 22.2 Label status eksplisit (29 Nov, commit 137b297, web 1.21.2)
+
+USER: label "Baru" ambigu (terbaca "baru dibuat", padahal "belum diproses
+dapur/barista" — makin rancu sejak order aktif lampau tampil hari ini).
+USER minta sisir label lain juga. Perubahan murni tampilan (nilai DB tetap):
+- SLABEL: baru→"Belum diproses", diproses→"Sedang diproses", siap→"Siap
+  diantar", diantar→"Sudah diantar", batal→"Dibatalkan"; selesai tetap.
+- Subtitle antrean, fallback kartu ("Menunggu diproses"), chip tiket
+  "Sudah diantar ✓", subtab dapur "Selesai"→"Siap & diantar" (beda makna
+  dgn status order Selesai), empty text generik (barista tidak "memasak").
+- CSV Closing kolom Status ikut dipetakan ke label.
+- Uji 8/8 UI Playwright incl. layout 360px tanpa overflow; 0 CSP.
