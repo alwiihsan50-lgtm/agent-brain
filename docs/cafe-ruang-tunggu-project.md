@@ -711,3 +711,18 @@ Keputusan USER 30 Nov: "dah waktunya app ini keluar mode review", lalu
 - SISA USER: login ulang RT Print Helper dengan akun staf baru (sesi lama
   mati); buat akun staf tambahan bila perlu; briefing SOP + signage
   "tanpa struk = gratis"; rotasi sandi; printer menyusul.
+
+## 30. Konsolidasi akun: hanya owner utama Luthfi (30 Nov sore, atas permintaan USER)
+
+USER: "hapus aja dulu semua akunnya sekarang? sisakan 1 akun owner utama.
+buat ownerluthfi@ruangtunggu.com" (setelah tahu hapus akun tidak menghapus
+menu — FK menu.habis_diubah_oleh ON DELETE SET NULL).
+- 5 akun lain dihapus (GoTrue admin); owner utama DIPERTAHANKAN (UUID lama,
+  kesinambungan audit), email diganti ownerluthfi@ruangtunggu.com via
+  admin API (email_confirm true), nama tampilan -> "Luthfi" via staff-admin
+  update (teraudit staf.ubah). Sandi tidak diubah (tetap sandi awal USER).
+- Verifikasi: profiles tersisa 1 (Luthfi/owner); login email baru OK;
+  email lama ditolak; menu 49 utuh; tidak ada wipe data.
+- Konsekuensi: staf lain tidak bisa login sampai owner membuat akun mereka
+  via Kelola Staf; relay helper wajib login ulang dengan ownerluthfi@.
+- Tidak ada perubahan kode/web (tanpa rilis).
