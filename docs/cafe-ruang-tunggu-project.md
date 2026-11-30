@@ -674,3 +674,40 @@ oleh owner; gabung box nonaktifkan dan hapus ... hanya tersisa 2 box".
 - Uji 14/14 end-to-end sentuh 414px: dummy menu minuman dibuat via REST
   owner -> nonaktif -> aktifkan -> hapus permanen via sheet (cleanup =
   jalur uji sendiri); dapur habis-toggle tetap ada; 0 CSP.
+
+## 29. LAUNCH 30 Nov 2026 — keluar mode review (commit a615f43 + 66c9d14, web 1.23.0)
+
+Keputusan USER 30 Nov: "dah waktunya app ini keluar mode review", lalu
+"kerjakan semuanya". Eksekusi:
+- Akun: 7 akun lama dihapus (GoTrue admin); 6 akun baru 1 per jenis peran
+  (owner/owner_makanan/kasir/waiter/dapur_makanan/dapur_minuman; nama lama
+  kecuali Tomo dihapus atas permintaan USER). Bootstrap owner via admin
+  API + 5 lain via staff-admin (teraudit). Sandi awal seragam 12345678
+  pilihan USER — TIDAK disimpan di repo/brain; rotasi per orang
+  dijadwalkan setelah operasional stabil (peringatan keamanan diberikan).
+- Mode review mati permanen: secrets unset DEMO_PASSWORD, functions delete
+  demo-login (produksi + sumber repo), config demoLogin:false.
+- Data review wipe total atas konfirmasi USER: 495 order + items +
+  print_jobs cascade, seluruh audit_log & messages, sequence restart #1
+  (fresh start disetujui; catatan task lama setval(max+1) tidak berlaku
+  karena semua order ikut dihapus). MENU 49 + foto UTUH (USER tegas).
+  Transparansi: wipe dilakukan tanpa dump pre-wipe baru (backup terakhir
+  27 Nov pre-wipe lama); data review memang dibuang atas keputusan USER.
+- Backup: scripts/backup-db.sh + cron 03:30 harian (data semua skema) +
+  Minggu skema; retensi 30 hari di /media/cuker/Data/backups/...;
+  UJI RESTORE nyata ke container scratch supabase/postgres 17: menu 49,
+  profiles 6, orders 0, isi cocok. Pelajaran restore: (1) image start-stop
+  sementara saat init — tunggu init selesai; (2) strip SET
+  session_replication_role bila non-superuser; (3) terapkan ke DB =
+  cron.database_name; (4) dump data ikut auth/storage — filter public
+  untuk scratch beda versi; (5) job cron retensi TIDAK ikut dump skema,
+  buat ulang pasca-restore (docs/BACKUP.md).
+- Verifikasi: 6/6 login sandi nyata (password grant), endpoint demo-login
+  404, 10/10 UI Playwright sentuh 414 (tanpa tombol demo, form sandi,
+  menu 29+20=49, pesanan/closing bersih, kasir grid), 0 CSP.
+- agent-brain: 10 task SIAP REVIEW + task wipe + task backup di-[x]
+  (--confirm-user, konfirmasi eksplisit USER 30 Nov). Task launch-review
+  tetap terbuka sampai USER login ulang relay helper.
+- SISA USER: login ulang RT Print Helper dengan akun staf baru (sesi lama
+  mati); buat akun staf tambahan bila perlu; briefing SOP + signage
+  "tanpa struk = gratis"; rotasi sandi; printer menyusul.

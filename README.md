@@ -35,39 +35,19 @@ Repositori ini adalah sistem memori terpusat (*Shared Memory System*) dan tempat
 | **Torrent PC Suite** | `Port 6801` (RPC) & `6888` (Web UI) | 🟢 Live | Sentralisasi torrent eksklusif PC (`cari-film` / `pc-torrent` / Web App). Akses via Tailscale. |
 | **MT5 MCP Server** | `mcp-mt5` / `mcp_config.json` | 🟢 Terpasang | Integrasi native MetaTrader 5 dengan Antigravity AI (`agy`): cek akun, posisi, analisa SMC M5, dan emergency close. |
 | **Vibe-Trading AI Workspace** | `Port 8899` / `localhost:8899` | 🟢 Live (Systemd) | Quantitative financial research & multi-agent trading workspace (HKUDS): 306 QuantLib math functions, 478 Alpha Zoo, 29 data loaders, React 19 UI, terintegrasi AGY Bridge Port 5050. |
-| **Cafe Ruang Tunggu POS** | `cafe-ruang-tunggu.vercel.app` | 🟢 Live | POS kafe + antrean + kelola menu owner; PWA + APK Android Capacitor (`com.ruangtunggu.cafe`) + push FCM/Web Push. Web live **1.22.5** (kelola menu 2 box: tandai-habis owner dihapus, Nonaktifkan+Hapus digabung jadi sheet pemilih; Stok dapur tetap, commit e33b501, SIAP REVIEW USER 29 Nov; chip tanggal konsisten semua tab, commit 1887d3d; chip Pesanan, commit 08536ee; fix tanggal terpotong + hapus teks omzet sheet batal, commit cb0ae27; anti-fraud: fitur edit order DIHAPUS atas keputusan USER + guard transisi status per peran tanpa GUC + kunci-struk batal + SOP kasir + cleanup jejak uji, commit e598c49, migrasi 20261129020000/030000, SIAP REVIEW USER 29 Nov; edit order 1.22.0 sempat live lalu di-rollback, commit eafd940; riwayat pesanan per tanggal semua peran + tab Pesanan read-only dapur + order aktif lampau tampil hari ini + label status eksplisit + nav bawah HP rapi, commit ac7c9a8/f416c7e/137b297/ffd172c; hardening pra-launch 2 pass: CSP+header, CORS, watchdog job yatim, token relay terenkripsi, snapshot skema; anti CSV/injection UUID, orders dikunci per-kolom anti-fraud, print_jobs dibatasi, menu constraint, sandi lama — commit 6b0bc6a/a73e5b2, SIAP REVIEW USER 29 Nov). APK utama 1.1.0; **RT Print Helper 1.2.0** (3) di tablet kasir (Bluetooth SPP ESC/POS 58/80mm + relay cloud print_jobs; 34/34 uji JVM; uji fisik menunggu printer dibeli). Lokal: `D:\Projects\cafe-ruang-tunggu`. |
+| **Cafe Ruang Tunggu POS** | `cafe-ruang-tunggu.vercel.app` | 🟢 Live | POS kafe + antrean + kelola menu owner; PWA + APK Android Capacitor (`com.ruangtunggu.cafe`) + push FCM/Web Push. Web live **1.23.0 — LAUNCH 30 Nov 2026, mode review BERAKHIR** (login sandi nyata 6 akun 1 per jenis peran; demo-login dihapus produksi+repo; 495 order review dibersihkan, menu 49+foto utuh; backup cron harian + restore teruji docs/BACKUP.md; commit a615f43/66c9d14; sisa: USER login ulang relay). Riwayat: chip tanggal konsisten semua tab, commit 1887d3d; chip Pesanan, commit 08536ee; fix tanggal terpotong + hapus teks omzet sheet batal, commit cb0ae27; anti-fraud: fitur edit order DIHAPUS atas keputusan USER + guard transisi status per peran tanpa GUC + kunci-struk batal + SOP kasir + cleanup jejak uji, commit e598c49, migrasi 20261129020000/030000, SIAP REVIEW USER 29 Nov; edit order 1.22.0 sempat live lalu di-rollback, commit eafd940; riwayat pesanan per tanggal semua peran + tab Pesanan read-only dapur + order aktif lampau tampil hari ini + label status eksplisit + nav bawah HP rapi, commit ac7c9a8/f416c7e/137b297/ffd172c; hardening pra-launch 2 pass: CSP+header, CORS, watchdog job yatim, token relay terenkripsi, snapshot skema; anti CSV/injection UUID, orders dikunci per-kolom anti-fraud, print_jobs dibatasi, menu constraint, sandi lama — commit 6b0bc6a/a73e5b2, SIAP REVIEW USER 29 Nov). APK utama 1.1.0; **RT Print Helper 1.2.0** (3) di tablet kasir (Bluetooth SPP ESC/POS 58/80mm + relay cloud print_jobs; 34/34 uji JVM; uji fisik menunggu printer dibeli). Lokal: `D:\Projects\cafe-ruang-tunggu`. |
 
 ---
 
 ## 🚀 Status Tugas Aktif (Work in Progress)
 
-- [ ] **Cafe: kelola menu 2 box (foto USER IMG_6760) — 'Tandai habis' owner dihapus (Stok dapur tetap), box Nonaktifkan+Hapus digabung jadi sheet pemilih opsi; web 1.22.5 commit e33b501; 14/14 uji end-to-end sentuh (dummy dibuat->nonaktif->aktif->hapus via sheet), 0 CSP. SIAP REVIEW USER**
+- [ ] **Cafe LAUNCH 30 Nov 2026 selesai: keluar mode review (demo-login dihapus produksi+repo, secret unset, demoLogin:false), 6 akun baru 1 per jenis peran sandi awal seragam pilihan USER (rotasi pasca-stabil), 495 order review dibersihkan (menu 49+foto UTUH), sequence order #1, backup cron harian 03:30 + restore teruji scratch (docs/BACKUP.md), web 1.23.0 commit a615f43/66c9d14; 6/6 login sandi + 10/10 UI + 0 CSP. SISA: login ulang relay oleh USER (task launch-review masih terbuka). SIAP REVIEW USER**
 
-- [ ] **Cafe: chip tanggal kompak konsisten di Closing + Evaluasi/Jejak (Dari/Sampai) via helper dateChipHtml; CSS field-inline/date-input usang dihapus; web 1.22.4 commit 1887d3d; 40/40 uji sentuh + 0 CSP. SIAP REVIEW USER**
+- [x] **Cafe: kelola menu 2 box (foto USER IMG_6760) — 'Tandai habis' owner dihapus (Stok dapur tetap), box Nonaktifkan+Hapus digabung jadi sheet pemilih opsi; web 1.22.5 commit e33b501; 14/14 uji end-to-end sentuh (dummy dibuat->nonaktif->aktif->hapus via sheet), 0 CSP. SIAP REVIEW USER**
 
-- [ ] **Cafe: pemilih tanggal Pesanan jadi chip kompak 140px + picker native (overlay input date transparan; umpan balik USER 'terlalu memanjang, buat kecil/dropdown'); web 1.22.3 commit 08536ee; 27/27 uji sentuh 390/414/430px + 0 CSP. SIAP REVIEW USER**
-
-- [ ] **Cafe: fix tampilan pemilih tanggal Pesanan terpotong di HP (foto USER IMG_6758; akar: style kolom angka .field-inline input bocor ke date-input + spesifisitas media HP) + hapus kalimat 'tidak masuk omzet & dapur diberi tahu' di sheet batal; web 1.22.2 commit cb0ae27; 18/18 uji sentuh 390/414/430px + 0 CSP. SIAP REVIEW USER**
-
-- [ ] **Cafe: paket anti-fraud (keputusan USER 29 Nov) — hapus fitur edit order + guard_order_status v2 tanpa GUC (pelajaran: marker GUC bocor lintas sesi pooler) + kunci-struk batal_order + SOP-KASIR.md + cleanup jejak uji 588-604; web 1.22.1 commit e598c49 migrasi 020000/030000; 19/19 RPC (2 run stabil) + 9/9 UI + 0 CSP; data USER utuh. SIAP REVIEW USER (task edit-order 1.22.0 superseded oleh keputusan hapus ini)**
-
-- [ ] **Cafe: fitur edit order waiter/kasir selama kategori belum diproses dapur (permintaan USER 29 Nov) — RPC edit_order + sheet edit UI + audit order.edit + struk lama batal; web 1.22.0 commit eafd940 migrasi 20261129010000; 16/16 RPC + 11/11 UI + 0 CSP; dummy uji dibersihkan. SIAP REVIEW USER**
-
-- [ ] **Cafe: nav bawah owner terpotong di HP 414-430px (screenshot USER) — breakpoint bagi-rata tombol 400→480px + ellipsis label; 6 tab owner muat, sentuh 50px; web 1.21.3 commit ffd172c; 17/17 cek emulasi sentuh + 0 CSP. SIAP REVIEW USER**
-
-- [ ] **Cafe: label status eksplisit (permintaan USER 29 Nov) — Baru→Belum diproses, Diproses→Sedang diproses, Siap→Siap diantar, Diantar→Sudah diantar, Batal→Dibatalkan; subtab dapur 'Siap & diantar'; CSV Closing ikut label; murni tampilan, DB tetap; web 1.21.2 commit 137b297; 8/8 UI + 0 CSP. SIAP REVIEW USER**
-
-- [ ] **Cafe: riwayat pesanan per tanggal (Opsi A+, permintaan USER 29 Nov) — pemilih tanggal di tab Pesanan (semua peran) + tab Pesanan read-only utk dapur; susulan 1.21.1: order aktif lampau (mis. #586 Sumanto) tetap tampil di Pesanan/Antrean hari ini + badge semua hari; web 1.21.1 live commit ac7c9a8/f416c7e; 11/11 query produksi + 17/17 UI Playwright + 0 CSP. SIAP REVIEW USER**
-
-- [ ] **Cafe hardening pra-launch 2 PASS selesai & live (konfirmasi USER 28–29 Nov, kecuali #3 mode review ditunda ke launch): pass-1 watchdog job yatim + token relay terenkripsi + snapshot skema + CSP/header + CORS; pass-2 anti CSV/injection UUID + esc src, orders dikunci per-kolom (anti-fraud HIGH), print_jobs #4 dibatasi (guard+diklaim_oleh), menu constraint, MIME bucket, ganti sandi wajib sandi lama. Web 1.20.2, migrasi 20261129000000, helper 1.2.0. SIAP REVIEW USER**
-
-- [x] **Cafe: fix banner versi PWA loop (config.js appVersion tertinggal 1.18.1 sejak rilis 1.19/1.20) — sinkron 1.20.0 + script bump-web-version.mjs tiga-file; commit 031bdc4 live 28 Nov; SIAP REVIEW USER (cek iPhone: banner hilang)**
-
-- [x] **Cafe: relay cetak jarak jauh print_jobs (Opsi B, instruksi USER 28 Nov) — waiter/perangkat mana pun insert job via Supabase, helper di tablet kasir berlangganan realtime lalu cetak Bluetooth; migrasi+RLS print_jobs, RelayEngine di helper (GoTrue+Realtime), web 1.20.0 fallback relay di printOrder, helper 1.1.0** (implementasi selesai 28 Nov: 31/31 uji JVM, E2E RLS 14/14, relayIT produksi lulus, web live — **SIAP REVIEW USER**; uji fisik Bluetooth menunggu printer)
+- [x] **Cafe: chip tanggal kompak konsisten di Closing + Evaluasi/Jejak (Dari/Sampai) via helper dateChipHtml; CSS field-inline/date-input usang dihapus; web 1.22.4 commit 1887d3d; 40/40 uji sentuh + 0 CSP. SIAP REVIEW USER**
 
 - [ ] **Cafe SAAT LAUNCH: hapus mode review — unset secret DEMO_PASSWORD & DEMO_PASSWORD_MAKANAN, set config.demoLogin false, hapus/nonaktifkan akun demo (owner/ownermakanan/kasir/waiter/dapur/barista@ruangtunggu.com); instruksi USER 28 Nov** + **login ulang relay RT Print Helper dengan akun staf asli** (sesi relay akun demo ikut mati saat akun dihapus/sandi direset — tanpa ini cetak dari jauh mati diam-diam; konfirmasi USER 28 Nov)
-- [ ] **Cafe SAAT LAUNCH (atau permintaan USER): hapus semua data dummy (LIKE 'Dummy%', 482 order per 28 Nov) — backup dulu ke file SQL, lalu DELETE order_items/orders; sequence pakai setval(max(id)+1) BUKAN restart 1 (order asli id 15 masih ada); verifikasi Closing/Evaluasi bersih**
-- [ ] **Cafe: backup otomatis Supabase schema+data dan uji restore berkala** (dikembalikan dari parkir #6 atas konfirmasi USER 28 Nov)
 
 - 🅿️ **10 tugas belum-live DISISIHKAN atas instruksi USER (27 Nov 2026)** menunggu list prioritas baru — 6 Cafe + 4 Non-Cafe, status tetap `- [ ]`, tersimpan utuh di [docs/parked-tasks.md](docs/parked-tasks.md). (Backup otomatis dikembalikan ke aktif 28 Nov; helper printer thermal diaktifkan 28 Nov atas instruksi USER — device helper = tablet kasir, koneksi Bluetooth langsung.)
 
@@ -90,6 +70,6 @@ Repositori ini adalah sistem memori terpusat (*Shared Memory System*) dan tempat
 ---
 
 **Last Updated By:** Antigravity (Gemini 3.8 Flash)
-**Last Updated At:** 2026-11-29 12:39 WIB
+**Last Updated At:** 2026-11-30 13:36 WIB
 
 
