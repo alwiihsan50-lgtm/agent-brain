@@ -37,6 +37,7 @@
 | Dokumen | Deskripsi Inti & Fokus Arsitektur |
 | :--- | :--- |
 | [**System Environment, Ports & Remote Access**](system-environment-and-ports.md) | Pemetaan port terpesan (40506, 3000, 8080), Cloudflare Tunnel, Zero Trust OTP, dan endpoint cloud. |
+| [**Migrasi Linux-Only (Windows Dihapus)**](windows-removal-linux-only-migration.md) | Rekam jejak penghapusan Windows 3 Des 2026: layout disk sebelum/sesudah, backup, kebijakan Timeshift, restore & housekeeping. |
 | [**STB RockChip Web Remote Architecture**](stb-rockchip-web-remote-architecture.md) | Arsitektur daemon uinput, 4-Tab Hub, tuner resolusi HDMI 1080p, dan optimasi kernel headless STB. |
 | [**Infrastruktur mentari-server Debian**](mentari-server-debian-infrastructure.md) | Spesifikasi hardware/OS server Debian, otentikasi SSH public key, dan tata kelola container Docker. |
 | [**Universal Web Push Notification Service**](universal-web-push-notification-service.md) | Hub notifikasi REST API 24/7 terpusat bertenaga Cloudflare Workers + KV Namespace. |

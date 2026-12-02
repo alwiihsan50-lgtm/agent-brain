@@ -37,6 +37,8 @@ Repositori ini adalah sistem memori terpusat (*Shared Memory System*) dan tempat
 | **Vibe-Trading AI Workspace** | `Port 8899` / `localhost:8899` | 🟢 Live (Systemd) | Quantitative financial research & multi-agent trading workspace (HKUDS): 306 QuantLib math functions, 478 Alpha Zoo, 29 data loaders, React 19 UI, terintegrasi AGY Bridge Port 5050. |
 | **Cafe Ruang Tunggu POS** | `cafe-ruang-tunggu.vercel.app` | 🟢 Live | POS kafe + antrean + kelola menu owner; PWA + APK Android Capacitor (`com.ruangtunggu.cafe`) + push FCM/Web Push. Web live **1.23.0 — LAUNCH 30 Nov 2026, mode review BERAKHIR** (login sandi nyata; 30 Nov sore: hanya 1 owner utama **Luthfi / ownerluthfi@ruangtunggu.com**, staf lain dibuat ulang oleh owner via Kelola Staf; demo-login dihapus produksi+repo; 495 order review dibersihkan, menu 49+foto utuh; backup cron harian + restore teruji docs/BACKUP.md; commit a615f43/66c9d14; sisa: USER login ulang relay). Riwayat: chip tanggal konsisten semua tab, commit 1887d3d; chip Pesanan, commit 08536ee; fix tanggal terpotong + hapus teks omzet sheet batal, commit cb0ae27; anti-fraud: fitur edit order DIHAPUS atas keputusan USER + guard transisi status per peran tanpa GUC + kunci-struk batal + SOP kasir + cleanup jejak uji, commit e598c49, migrasi 20261129020000/030000, SIAP REVIEW USER 29 Nov; edit order 1.22.0 sempat live lalu di-rollback, commit eafd940; riwayat pesanan per tanggal semua peran + tab Pesanan read-only dapur + order aktif lampau tampil hari ini + label status eksplisit + nav bawah HP rapi, commit ac7c9a8/f416c7e/137b297/ffd172c; hardening pra-launch 2 pass: CSP+header, CORS, watchdog job yatim, token relay terenkripsi, snapshot skema; anti CSV/injection UUID, orders dikunci per-kolom anti-fraud, print_jobs dibatasi, menu constraint, sandi lama — commit 6b0bc6a/a73e5b2, SIAP REVIEW USER 29 Nov). APK utama 1.1.0; **RT Print Helper 1.2.0** (3) di tablet kasir (Bluetooth SPP ESC/POS 58/80mm + relay cloud print_jobs; 34/34 uji JVM; uji fisik menunggu printer dibeli). Lokal: `D:\Projects\cafe-ruang-tunggu`. |
 
+| **Sistem Workstation (Linux-Only)** | `—` | 🟢 100% Linux | **Windows 11 DIHAPUS 3 Des 2026** (dual-boot → Linux-only). SSD `sdb` kini: EFI 100M + `/` ext4 **238,4G** (free ±150G). Backup `/home` 46G di `VM_Storage/backup_home_20261202` (eval/hapus 12 Des). **Timeshift dimatikan** (manual `sudo timeshift --create`). Kernel 7.0.0-43/44. Detail: [docs/windows-removal-linux-only-migration.md](docs/windows-removal-linux-only-migration.md). |
+
 ---
 
 ## 🚀 Status Tugas Aktif (Work in Progress)
@@ -72,6 +74,6 @@ Repositori ini adalah sistem memori terpusat (*Shared Memory System*) dan tempat
 ---
 
 **Last Updated By:** Antigravity (Gemini 3.8 Flash)
-**Last Updated At:** 2026-11-30 13:56 WIB
+**Last Updated At:** 2026-12-03 00:03 WIB
 
 

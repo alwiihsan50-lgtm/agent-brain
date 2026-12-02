@@ -1,7 +1,7 @@
 # Spesifikasi Lingkungan Sistem, Reserved Ports, & Remote Access
 
 ## 1. Lingkungan Sistem (Environment)
-- **Sistem Operasi:** Linux Mint 22.3 (Primary Active Workstation) & Windows 11 (Dual-boot)
+- **Sistem Operasi:** Linux Mint 22.3 (Zena) — **100% Linux-only** ⚠️ *Windows 11 dual-boot DIHAPUS 3 Des 2026 (detail: [windows-removal-linux-only-migration.md](windows-removal-linux-only-migration.md))*
 - **Domain Utama Cloudflare:** `abbas.my.id`
 - **Akun GitHub Utama:** `alwiihsan50-lgtm`
 - **Metode Autentikasi Git:** GitHub CLI (`gh`) via HTTPS protocol
@@ -9,7 +9,7 @@
 - **Workspace Proyek Drive D:** `/media/cuker/Data/Projects` (Symlink: `~/Projects`)
 - **Storage Drive D:** `/media/cuker/Data` (Symlink: `~/Data`)
 - **Virtual Storage ext4 Image:** `/media/cuker/Data/mt5-storage.img` (Mount: `/home/cuker/mt5_storage`)
-- **Root Workspace Windows:** `C:\Users\alwii\Desktop` & `D:\Projects`
+- **Root Workspace Windows:** ~~`C:\Users\alwii\Desktop` & `D:\Projects`~~ ⚠️ HAPUS 3 Des 2026 (Windows lenyap; proyek kini hanya via Linux, lihat dokumen migrasi)
 - **Network Interface Utama:** `enp1s0` (Profil: `Wired-enp1s0`, Priority: 100 Autoconnect, DNS: `1.1.1.1`, `8.8.8.8`, `1.0.0.1`)
 
 ---
@@ -35,7 +35,7 @@ Remote access publik utama dikelola oleh **Cloudflare Tunnel (`cloudflared.servi
 | Layanan / Aplikasi | Target Port Lokal | Subdomain Publik (HTTPS) | Status |
 | :--- | :---: | :--- | :---: |
 | ⚡ **Antigravity Direct Quick Reply** | `http://localhost:40508` *(PC Workstation)* | **`https://reply.abbas.my.id`** | 🟢 **Live (HTTP 200, Zero-Auth)** |
-| 📁 **TailShare Web UI** | `http://localhost:40506` *(Windows Workstation / Linux)* | **`https://share.abbas.my.id`** | 🟢 **Live (HTTP 200)** |
+| 📁 **TailShare Web UI** | `http://localhost:40506` *(Linux Workstation)* | **`https://share.abbas.my.id`** | 🟢 **Live (HTTP 200)** |
 | 🖥️ **MetaTrader 5 Desktop GUI (VNC)** | `https://localhost:3001` *(mentari-server)* | **`https://mt5.abbas.my.id`** *(alias: `vnc`)* | ⚪ **Offline (mentari-server tidak aktif)** |
 
 ### Konfigurasi Cloudflare Tunnel:
@@ -55,7 +55,7 @@ Remote access publik utama dikelola oleh **Cloudflare Tunnel (`cloudflared.servi
 | **STB Android 13** | `erza`<br>`erza.tail474821.ts.net` | `100.104.214.122` | - **STB Remote Server:** `http://erza:8080`<br>- **ADB Remote:** `adb connect erza:5555` |
 | **Server Debian** | `mentari-server`<br>`mentari-server.tail474821.ts.net` | `100.109.208.27` | - **Status:** ⚪ Offline / Tidak Dijalankan (CasaOS dihapus)<br>- **SSH:** `ssh mentari@mentari-server` |
 | **iPhone** | `ip11`<br>`ip11.tail474821.ts.net` | `100.71.123.61` | - Akses client / PWA Safari ke seluruh MagicDNS URL |
-| **Windows Workstation**| `cuker`<br>`cuker.tail474821.ts.net` | `100.99.188.44` | - Dual-boot Windows node |
+| ~~**Windows Workstation**~~ | ~~`cuker`<br>`cuker.tail474821.ts.net`~~ | ~~`100.99.188.44`~~ | ~~- Dual-boot Windows node~~ ⚠️ **DIHAPUS 3 Des 2026** — node tidak ada lagi (Linux-only) |
 
 ---
 
