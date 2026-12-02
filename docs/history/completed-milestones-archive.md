@@ -1,4 +1,11 @@
 ---
+
+## 📅 Selesai Per 3 Desember 2026
+
+- [x] **Cafe: kelola menu 2 box (foto USER IMG_6760) — 'Tandai habis' owner dihapus (Stok dapur tetap), box Nonaktifkan+Hapus digabung jadi sheet pemilih opsi; web 1.22.5 commit e33b501; 14/14 uji end-to-end sentuh (dummy dibuat->nonaktif->aktif->hapus via sheet), 0 CSP. SIAP REVIEW USER**
+- [x] **Cafe: chip tanggal kompak konsisten di Closing + Evaluasi/Jejak (Dari/Sampai) via helper dateChipHtml; CSS field-inline/date-input usang dihapus; web 1.22.4 commit 1887d3d; 40/40 uji sentuh + 0 CSP. SIAP REVIEW USER**
+- [x] **Cafe SAAT LAUNCH: hapus mode review — unset secret DEMO_PASSWORD & DEMO_PASSWORD_MAKANAN, set config.demoLogin false, hapus/nonaktifkan akun demo (owner/ownermakanan/kasir/waiter/dapur/barista@ruangtunggu.com); instruksi USER 28 Nov. SELESAI (tercakup LAUNCH 30 Nov, konfirmasi USER 3 Des 2026); login ulang relay → task uji printer (BLOCKED).**
+
 title: "Arsip Milestone Terdahulu"
 description: "Log 200+ pekerjaan selesai tervalidasi USER."
 category: "📜 6. Riwayat Milestone & Arsip"

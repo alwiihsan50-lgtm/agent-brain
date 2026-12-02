@@ -4,7 +4,7 @@ description: "POS kafe + Supabase (Auth/Realtime), 4 role, Vercel."
 category: "🏢 4. Ekosistem Platform Web Lembaga & Database"
 tags: [cafe, pos, supabase, vercel]
 status: active
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Dokumentasi Proyek: Cafe Ruang Tunggu (POS, Antrean & Menu)
@@ -20,7 +20,7 @@ updated: 2026-12-02
 - **Supabase Project:** `cafe ruang tunggu` — ref `svgbotpzgukqurwcrdqd`, region `ap-southeast-1`, Postgres 17.12
 - **Firebase:** project `project-998f2`, package Android `com.ruangtunggu.cafe`
 - **Tipe Aplikasi:** Web statis (HTML + CSS + JS) + Supabase; PWA; APK Android via Capacitor
-- **Status:** Web live (Warm Specialty). Menu owner, PWA, APK 1.1.0, push FCM, dan abstraksi printer sudah aktif. Tugas ditutup atas konfirmasi USER 26 Nov 2026; uji perangkat fisik dilakukan mandiri oleh USER.
+- **Status:** Web live (Warm Specialty), **LAUNCH 30 Nov 2026 selesai** (web 1.23.0; mode review dihapus, 6 akun peran, backup cron harian 03:30). Menu owner, PWA, APK 1.1.0, push FCM, dan abstraksi printer aktif. **Sisa satu tugas: uji app printer (RT Print Helper/relay) — ⛔ BLOCKED menunggu perangkat printer dari pihak cafe** (konfirmasi USER 3 Des 2026); perubahan lanjutan sesuai permintaan owner.
 
 ## 2. Tech Stack
 
