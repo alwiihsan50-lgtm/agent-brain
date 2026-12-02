@@ -1,3 +1,12 @@
+---
+title: "Reverse Martingale Paroli 2-Way"
+description: "Sistem Paroli 2 arah anti-martingale + atomic sync counter."
+category: "📈 1. Trading Kuantitatif & Algoritmik (MT5)"
+tags: [mt5, paroli, martingale, anti-martingale]
+status: active
+updated: 2026-12-02
+---
+
 # 🏛️ Arsitektur Reverse Martingale (Paroli) 2-Way Trading
 
 Dokumen ini mendokumentasikan arsitektur kanonikal resmi **Reverse Martingale (Paroli) 2-Way Trading System** yang dirancang untuk mengatasi kelemahan mendasar grid martingale konvensional saat menghadapi pasar *trending* maupun *choppy*.

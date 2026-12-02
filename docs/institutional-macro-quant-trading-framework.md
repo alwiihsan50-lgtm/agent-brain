@@ -1,3 +1,12 @@
+---
+title: "Kerangka Trading Makro Institusional"
+description: "Top-Down Tri-Pillar (Makro, Sentimen, SMC, R:R 1:3)."
+category: "📈 1. Trading Kuantitatif & Algoritmik (MT5)"
+tags: [trading, makro, smc, institusional]
+status: active
+updated: 2026-12-02
+---
+
 # 🏛️ KERANGKA KERJA TRADING MAKRO-KUANTITATIF INSTITUSIONAL (THE GREAT TRADER BLUEPRINT)
 
 > 💡 **FILOSOFI UTAMA:**

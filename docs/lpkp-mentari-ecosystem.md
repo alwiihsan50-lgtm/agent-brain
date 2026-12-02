@@ -1,3 +1,12 @@
+---
+title: "LPKP Mentari Ecosystem"
+description: "Portal lpkpmentari.id, kursus online, Supabase."
+category: "🏢 4. Ekosistem Platform Web Lembaga & Database"
+tags: [lpkp, supabase, portal]
+status: active
+updated: 2026-12-02
+---
+
 # 🏢 Ekosistem Digital LPKP Mentari
 
 Dokumen ini memuat arsitektur lengkap, pemetaan repositori, basis data, alur bisnis, dan integrasi Dual-Engine Protocol untuk seluruh platform digital **LPKP Mentari** (`github.com/lpkpmentaribussiness`).

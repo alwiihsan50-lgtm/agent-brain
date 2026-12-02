@@ -1,3 +1,12 @@
+---
+title: "AI Browser Automation Tools"
+description: "playwright MCP, crawl4ai, browser-use."
+category: "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow"
+tags: [browser, automasi, playwright, crawl4ai]
+status: active
+updated: 2026-12-02
+---
+
 # 🌐 Panduan Tools Automasi & Navigasi Browser AI
 
 Dokumen ini mencatat instalasi, konfigurasi, dan cara penggunaan 3 tools automasi browser yang dipasang di sistem Linux Mint untuk kebutuhan AI Agent lintas platform.

@@ -1,3 +1,12 @@
+---
+title: "Standardisasi PNPM"
+description: "Virtual store global + hard-links."
+category: "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow"
+tags: [pnpm, node-modules, optimasi]
+status: active
+updated: 2026-12-02
+---
+
 # Standardisasi PNPM & Optimasi Shared node_modules Global Store
 
 ## 1. Ringkasan & Tujuan Arsitektur

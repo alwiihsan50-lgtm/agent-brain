@@ -1,3 +1,12 @@
+---
+title: "AGY Local OpenAI Bridge"
+description: "Bridge lokal Port 5050 (agy)."
+category: "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow"
+tags: [agy, openai, bridge]
+status: active
+updated: 2026-12-02
+---
+
 # 🚀 AGY Local OpenAI Bridge & 9Router Integration
 
 Panduan integrasi resmi lokal yang mengubah sesi aktif Antigravity CLI (`agy -p`) menjadi endpoint universal **OpenAI-Compatible API** (`/v1/chat/completions`) yang aman, legal, dan terintegrasi langsung dengan **9Router** (Port `20128`) dan **Headroom Token Saver** (Port `8787`).

@@ -1,3 +1,12 @@
+---
+title: "SOP Bulk Upload Foto Absensi"
+description: "ZIP foto → kompres ≤150KB → Supabase."
+category: "🏢 4. Ekosistem Platform Web Lembaga & Database"
+tags: [sop, absensi, foto, tailshare]
+status: active
+updated: 2026-12-02
+---
+
 # SOP: Bulk Upload Foto Absensi dari TailShare ke Web Arsip-IMO
 
 > 📌 **Tujuan Dokumen:**

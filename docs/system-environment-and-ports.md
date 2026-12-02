@@ -1,3 +1,12 @@
+---
+title: "System Environment, Ports & Remote Access"
+description: "Lingkungan sistem, port reserved (40506/3000/8080), tunnel, Zero Trust."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [sistem, port, remote, zero-trust]
+status: active
+updated: 2026-12-02
+---
+
 # Spesifikasi Lingkungan Sistem, Reserved Ports, & Remote Access
 
 ## 1. Lingkungan Sistem (Environment)

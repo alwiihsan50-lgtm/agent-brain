@@ -1,3 +1,12 @@
+---
+title: "Kustomisasi Workflow Linux Mint"
+description: "Starship, Zoxide, FZF, LazyDocker, Btop."
+category: "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow"
+tags: [linux-mint, workflow, alias, tools]
+status: active
+updated: 2026-12-02
+---
+
 # 🐧 Linux Mint Developer Workflow Customizations & Aliases
 
 Dokumentasi standarisasi lingkungan terminal, alat produktivitas, dan konfigurasi sistem operasi Linux Mint 22.3 (Zena) untuk alur kerja fullstack development, automasi trading bot (MT5 Docker), AI pairing, dan dual-boot Windows.

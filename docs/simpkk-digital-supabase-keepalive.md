@@ -1,3 +1,12 @@
+---
+title: "SIMPKK-DIGITAL Keep-Alive"
+description: "Dual-layer keepalive Supabase Free Tier."
+category: "🏢 4. Ekosistem Platform Web Lembaga & Database"
+tags: [simpkk, supabase, keepalive]
+status: active
+updated: 2026-12-02
+---
+
 # SIMPKK-DIGITAL: Supabase Keep-Alive Architecture
 
 ## 📌 Ringkasan Masalah & Solusi

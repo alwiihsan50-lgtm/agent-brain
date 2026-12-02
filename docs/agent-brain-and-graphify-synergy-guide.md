@@ -1,3 +1,12 @@
+---
+title: "Sinergi agent-brain & graphify"
+description: "SOP memori makro + AST mikro."
+category: "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow"
+tags: [agent-brain, graphify, memori]
+status: active
+updated: 2026-12-02
+---
+
 # 🧠🕸️ Panduan Sinergi: agent-brain & graphify
 
 Dokumen ini menjelaskan integrasi sinergi antara **`agent-brain`** (Penyimpanan Memori & Strategi Lintas Repositori) dan **`graphify`** (Knowledge Graph & Analisis AST Kode Lokal) untuk seluruh AI Agent di lingkungan kerja ini.

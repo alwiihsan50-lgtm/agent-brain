@@ -1,3 +1,12 @@
+---
+title: "Automasi Trading MT5 & Push"
+description: "Docker MT5, Wine Python, risk engine, telemetry."
+category: "📈 1. Trading Kuantitatif & Algoritmik (MT5)"
+tags: [mt5, docker, automasi, push]
+status: active
+updated: 2026-12-02
+---
+
 # Setup & Arsitektur Automasi Trading MT5 (Docker + Exness + Cloudflare Workers Push Notification)
 
 Dokumentasi komprehensif mengenai implementasi sistem trading bot otomatis yang berjalan di lingkungan terisolasi (Docker), terintegrasi dengan MetaTrader 5 Exness, serta terhubung ke sistem Push Notification mandiri (Apple Safari iOS) via **Cloudflare Workers (Serverless 24/7 Gratis)**.

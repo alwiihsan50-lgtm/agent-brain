@@ -1,3 +1,12 @@
+---
+title: "Tugas Disisihkan (Parked Tasks)"
+description: "Tugas diparkir menunggu list prioritas baru."
+category: "📜 6. Riwayat Milestone & Arsip"
+tags: [tugas, parked]
+status: active
+updated: 2026-12-02
+---
+
 # 🅿️ Tugas Disisihkan (Parked Tasks)
 
 > Disisihkan atas instruksi USER pada **27 November 2026** ("sisihkan dulu semua tugas yang belum live — ada list prioritas baru").

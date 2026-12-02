@@ -1,3 +1,12 @@
+---
+title: "Cafe Ruang Tunggu POS"
+description: "POS kafe + Supabase (Auth/Realtime), 4 role, Vercel."
+category: "🏢 4. Ekosistem Platform Web Lembaga & Database"
+tags: [cafe, pos, supabase, vercel]
+status: active
+updated: 2026-12-02
+---
+
 # Dokumentasi Proyek: Cafe Ruang Tunggu (POS, Antrean & Menu)
 
 ## 1. Metadata Repositori & Lingkungan

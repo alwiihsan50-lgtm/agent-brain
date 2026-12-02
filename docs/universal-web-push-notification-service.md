@@ -1,3 +1,12 @@
+---
+title: "Universal Web Push Service"
+description: "Hub notifikasi CF Workers + KV."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [web-push, cloudflare, workers, notifikasi]
+status: active
+updated: 2026-12-02
+---
+
 # Universal Web Push Notification Service (Cloudflare Workers 24/7)
 
 Dokumentasi standar integrasi sistem **Universal Web Push Notification** terpusat untuk seluruh aplikasi dan bot dalam ekosistem (MT5, Arsip-IMO, SaveBuddy, Server Monitoring, cron jobs, dll).

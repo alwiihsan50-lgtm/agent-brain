@@ -1,3 +1,12 @@
+---
+title: "Arsip-IMO 2025"
+description: "Web presensi Cloudflare (Pages + D1 + KV)."
+category: "🏢 4. Ekosistem Platform Web Lembaga & Database"
+tags: [arsip-imo, cloudflare, presensi]
+status: active
+updated: 2026-12-02
+---
+
 # Dokumentasi Proyek: Arsip-IMO
 
 ## 1. Metadata Repositori & Cabang

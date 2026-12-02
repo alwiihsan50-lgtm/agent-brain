@@ -1,3 +1,12 @@
+---
+title: "Infrastruktur mentari-server Debian"
+description: "Server Debian, SSH, Docker container."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [server, debian, ssh, docker]
+status: active
+updated: 2026-12-02
+---
+
 # Spesifikasi Infrastruktur Server: `mentari-server`
 
 Dokumentasi terpusat untuk PC Server mandiri (`mentari-server`) yang terhubung dalam ekosistem workstation melalui jaringan privat Tailscale dan SSH terenkripsi.

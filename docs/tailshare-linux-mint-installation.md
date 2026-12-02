@@ -1,3 +1,12 @@
+---
+title: "TailShare Linux Mint Guide"
+description: "Instalasi + auto-start + transfer gigabit."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [tailshare, linux-mint, transfer]
+status: active
+updated: 2026-12-02
+---
+
 # Panduan Instalasi & Konfigurasi TailShare di Linux Mint
 
 Dokumen ini berisi panduan langkah demi langkah untuk menginstal dan menjalankan **TailShare** (Cloud Clipboard & File Sharing) pada sistem operasi Linux Mint, termasuk pembuatan background service via `systemd`.

@@ -1,3 +1,12 @@
+---
+title: "Arsitektur Cent Grid Harvester"
+description: "Bot grid Akun 1 Cent v2.2/v3.2 (Mandatory Cut-Loss L4, Hard SL, Closed-Bar Law)."
+category: "📈 1. Trading Kuantitatif & Algoritmik (MT5)"
+tags: [mt5, grid, cent, xauusd]
+status: active
+updated: 2026-12-02
+---
+
 # 💎 PANDUAN KANONIKAL & ARSITEKTUR: OPTIMAL XAUUSD CENT GRID HARVESTER
 
 > 📌 **STATUS DOKUMEN: MEMORI RESMI & PERMANEN LINTAS SESI**

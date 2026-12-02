@@ -1,3 +1,12 @@
+---
+title: "STB RockChip Web Remote"
+description: "Daemon uinput, 4-Tab Hub, HDMI 1080p."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [stb, rockchip, remote, hdmi]
+status: active
+updated: 2026-12-02
+---
+
 # 📺 STB RockChip Android 13 Web Remote & Input Architecture
 
 Dokumentasi ini merangkum arsitektur teknis, daemon kontrol backend, virtual input emulation, dan antarmuka web untuk STB RockChip V8_Max (Android 13).

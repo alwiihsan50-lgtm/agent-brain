@@ -1,3 +1,12 @@
+---
+title: "Safari iOS Web Push"
+description: "PWA iOS, VAPID Apple Push."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [safari, ios, pwa, web-push]
+status: active
+updated: 2026-12-02
+---
+
 # Spesifikasi & Panduan Implementasi Web Push Notification (Safari iOS & Browser)
 
 Dokumentasi ini merangkum arsitektur, syarat khusus sistem Apple iOS (Safari 16.4+), dan implementasi teknis Web Push Notification untuk integrasi ke sistem backend/server lokal tanpa menggunakan Telegram/WhatsApp bot.

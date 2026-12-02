@@ -1,3 +1,12 @@
+---
+title: "TikTok Marketing Agent Suite"
+description: "ttagent, CLI tt, video 9:16, CRM SQLite."
+category: "🎬 5. Creative Media, AI Video & Marketing Automation"
+tags: [tiktok, marketing, ttagent]
+status: active
+updated: 2026-12-02
+---
+
 # 🎵 TikTok Marketing Agent Suite (`ttagent`)
 
 Dokumentasi arsitektur, CLI command `tt`, automasi produksi video pendek 9:16, TikTok Shop, Live Streaming, dan sistem CRM Leads / Affiliate.

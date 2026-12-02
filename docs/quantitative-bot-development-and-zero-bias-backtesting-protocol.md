@@ -1,3 +1,12 @@
+---
+title: "Protokol Backtest Anti-Bias (12 Pilar)"
+description: "Eliminasi lookahead bias, intra-bar blindspot, spread drag."
+category: "📈 1. Trading Kuantitatif & Algoritmik (MT5)"
+tags: [backtest, protocol, zero-bias]
+status: active
+updated: 2026-12-02
+---
+
 # 🛡️ PANDUAN KUANTITATIF RESMI: STANDAR PENGEMBANGAN BOT & BACKTEST TANPA BIAS (12 PILAR INSTITUSIONAL)
 
 Dokumen ini adalah **standar protokol permanen** bagi seluruh sesi AI Agent dalam merancang, memvalidasi, mengaudit, dan mendeploy algoritma trading MT5 dan backtest Python di sistem ini.

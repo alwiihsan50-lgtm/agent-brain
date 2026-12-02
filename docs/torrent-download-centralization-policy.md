@@ -1,3 +1,12 @@
+---
+title: "Kebijakan Sentralisasi Torrent PC"
+description: "Larangan torrent di STB/server; sentralisasi ke PC (6801/6888)."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [torrent, kebijakan, pc-only]
+status: active
+updated: 2026-12-02
+---
+
 # Kebijakan Sentralisasi Unduhan Torrent (PC-Only Policy)
 
 Dokumen ini menetapkan aturan permanen mengenai manajemen pengunduhan torrent di seluruh ekosistem workstation.

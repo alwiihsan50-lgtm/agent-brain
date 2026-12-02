@@ -1,3 +1,12 @@
+---
+title: "Git Post-Commit Graphify Hook"
+description: "Auto-update graph AST saat commit."
+category: "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow"
+tags: [git, graphify, hook]
+status: active
+updated: 2026-12-02
+---
+
 # 🪝 Panduan Git Post-Commit Hook: Auto-Sync Graphify
 
 Dokumen ini menjelaskan cara memasang dan memanfaatkan **Git Post-Commit Hook** untuk memastikan Knowledge Graph (`graphify-out/`) pada repositori kode Anda otomatis ter-update setiap kali ada commit baru, tanpa perlu dijalankan secara manual oleh developer maupun AI Agent.

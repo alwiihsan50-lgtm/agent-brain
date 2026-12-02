@@ -1,3 +1,12 @@
+---
+title: "Migrasi Linux-Only (Windows Dihapus)"
+description: "Rekam jejak penghapusan Windows 3 Des 2026 + backup + restore."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [migrasi, linux-only, backup]
+status: active
+updated: 2026-12-02
+---
+
 # Migrasi Workstation: Dual-Boot → Linux-Only (Windows Dihapus)
 
 > **Tanggal:** 2–3 Desember 2026 · **Status:** ✅ SELESAI & DIVALIDASI USER

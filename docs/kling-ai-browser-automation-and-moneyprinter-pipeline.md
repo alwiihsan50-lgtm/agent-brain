@@ -1,3 +1,12 @@
+---
+title: "Kling AI Browser Automation"
+description: "Otomasi kuota harian Kling + pipeline video."
+category: "🎬 5. Creative Media, AI Video & Marketing Automation"
+tags: [kling, video, automasi, moneyprinter]
+status: active
+updated: 2026-12-02
+---
+
 # Kling AI Browser Automation & MoneyPrinterTurbo Pipeline
 
 Dokumentasi implementasi otomasi browser nyata (*Real Browser Automation*) untuk **Kling AI** menggunakan Playwright Chromium, sinkronisasi sesi Firefox, pemanfaatan kuota harian gratis web (66 kredit/hari), CLI `kling-video`, dan integrasinya ke **MoneyPrinterTurbo** (Port 8501) serta **TailShare** (Port 40506).

@@ -1,3 +1,12 @@
+---
+title: "MoneyPrinterTurbo Hybrid"
+description: "Pabrik video AI, port 8095/8501."
+category: "🎬 5. Creative Media, AI Video & Marketing Automation"
+tags: [video, ai, moneyprinter]
+status: active
+updated: 2026-12-02
+---
+
 # 🎬 MoneyPrinterTurbo — Automated AI Video Production Factory
 
 Dokumentasi implementasi, konfigurasi, arsitektur hybrid "Naik Kelas", dan panduan operasional MoneyPrinterTurbo.

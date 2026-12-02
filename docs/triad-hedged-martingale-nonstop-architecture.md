@@ -1,3 +1,12 @@
+---
+title: "Triad Hedged Martingale Non-Stop"
+description: "3 solusi non-stop: Tail Pruning, Dynamic Decay, Trend Booster."
+category: "📈 1. Trading Kuantitatif & Algoritmik (MT5)"
+tags: [mt5, hedged-martingale, nonstop]
+status: active
+updated: 2026-12-02
+---
+
 # 🏛️ Arsitektur Triad Hedged Martingale Non-Stop (Anti-Slow-Bleed & Anti-MC)
 
 > **Status:** Production / Active Architecture  

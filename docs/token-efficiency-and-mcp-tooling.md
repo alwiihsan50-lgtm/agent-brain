@@ -1,3 +1,12 @@
+---
+title: "Tooling Efisiensi Token & MCP"
+description: "web2md, tokcut, sqlite-utils, MCP SQLite."
+category: "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow"
+tags: [token, mcp, efisiensi]
+status: active
+updated: 2026-12-02
+---
+
 # ⚡ Panduan Tooling Efisiensi Token & MCP Server
 
 Dokumen ini mencatat standarisasi utility dan MCP Server penghemat token yang terpasang di host Linux Mint (`/home/cuker/.local/bin/` & `~/.gemini/config/mcp_config.json`).

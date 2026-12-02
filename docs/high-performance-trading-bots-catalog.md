@@ -1,3 +1,12 @@
+---
+title: "Katalog Bot Berperforma Unggul"
+description: "Etalase bot trading teruji (Cent Grid v3.2, Engulfing, D1 Doji, SMC) & Arsip Substandard."
+category: "📈 1. Trading Kuantitatif & Algoritmik (MT5)"
+tags: [mt5, bot, katalog, audit]
+status: active
+updated: 2026-12-02
+---
+
 # 🏆 KATALOG AUDIT FORENSIK BOT TRADING MT5 (12-PILAR ZERO-BIAS: PROFITABLE VS UNPROFITABLE)
 
 > 🏛️ **Tujuan Dokumen:**

@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 BRAIN_DIR = "/home/cuker/agent-brain"
 README_PATH = os.path.join(BRAIN_DIR, "README.md")
+INDEX_PATH = os.path.join(BRAIN_DIR, "INDEX.md")
 TASKS_PATH = os.path.join(BRAIN_DIR, "TASKS.md")
 SESSION_PATH = os.path.join(BRAIN_DIR, "ACTIVE_SESSION.md")
 ARCHIVE_PATH = os.path.join(BRAIN_DIR, "docs/history/completed-milestones-archive.md")
@@ -351,6 +352,112 @@ def push_brain(commit_msg, agent_name="AI Agent"):
     subprocess.run(["git", "-C", BRAIN_DIR, "push", "origin", "main"], check=True)
     print("\033[32m✓ agent-brain pushed successfully to GitHub!\033[0m")
 
+def parse_frontmatter(content):
+    """Return (meta, body) if content starts with a YAML frontmatter block; else ({}, content)."""
+    if not content.startswith("---\n"):
+        return {}, content
+    end = content.find("\n---", 4)
+    if end == -1:
+        return {}, content
+    yaml_block = content[4:end]
+    meta = {}
+    current_key = None
+    for line in yaml_block.splitlines():
+        line = line.rstrip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("- ") or line.startswith("  - "):
+            if current_key is not None:
+                item = line.lstrip(" -").strip().strip("\"'")
+                if isinstance(meta.get(current_key), list):
+                    meta[current_key].append(item)
+                else:
+                    meta[current_key] = [item]
+            continue
+        if ":" in line:
+            k, _, v = line.partition(":")
+            k = k.strip()
+            v = v.strip()
+            current_key = k
+            if v == "":
+                meta[k] = []
+            elif v.startswith("[") and v.endswith("]"):
+                meta[k] = [x.strip().strip("\"'") for x in v[1:-1].split(",") if x.strip()]
+            else:
+                meta[k] = v.strip("\"'")
+    return meta, content[end + 4:]
+
+
+CATEGORY_ORDER = [
+    "📈 1. Trading Kuantitatif & Algoritmik (MT5)",
+    "🌐 2. Infrastruktur, Server & Jaringan Remote",
+    "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow",
+    "🏢 4. Ekosistem Platform Web Lembaga & Database",
+    "🎬 5. Creative Media, AI Video & Marketing Automation",
+    "📜 6. Riwayat Milestone & Arsip",
+]
+STATUS_BADGES = {"active": "", "stale": " ⏳", "archived": " 📦"}
+
+
+def doc_title_from_body(body):
+    for line in body.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return ""
+
+
+def generate_index():
+    docs_dir = os.path.join(BRAIN_DIR, "docs")
+    entries = []
+    for subdir, subrel in (("", ""), ("history", "history/")):
+        d = os.path.join(docs_dir, subdir)
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".md"):
+                continue
+            rel = "docs/" + subrel + fn
+            if rel == "docs/README.md":
+                continue  # retired legacy index
+            with open(os.path.join(d, fn), "r", encoding="utf-8") as f:
+                content = f.read()
+            meta, body = parse_frontmatter(content)
+            title = meta.get("title") or doc_title_from_body(body) or fn.replace(".md", "")
+            entries.append({
+                "rel": rel,
+                "title": title,
+                "desc": meta.get("description", ""),
+                "category": meta.get("category", "📦 Lainnya"),
+                "status": meta.get("status", "active"),
+            })
+
+    categories = CATEGORY_ORDER + [c for c in sorted({e["category"] for e in entries}) if c not in CATEGORY_ORDER]
+
+    lines = [
+        "# 📑 Indeks Dokumentasi (MOC — Map of Content)",
+        "",
+        "> Daftar seluruh dokumen vault per kategori — **di-regenerasi otomatis oleh `brain index`** dari frontmatter.",
+        "> **Muat hanya yang relevan dengan tugas** — jangan baca semua sekaligus.",
+    ]
+    for cat in categories:
+        cat_entries = sorted([e for e in entries if e["category"] == cat], key=lambda e: e["title"].lower())
+        if not cat_entries:
+            continue
+        lines += ["", f"## {cat}", "", "| Dokumen | Deskripsi Inti |", "| :--- | :--- |"]
+        for e in cat_entries:
+            badge = STATUS_BADGES.get(e["status"], "")
+            lines.append(f"| [{e['title']}]({e['rel']}){badge} | {e['desc']} |")
+    lines += [
+        "",
+        "---",
+        f"*Dibuat oleh `brain index` · {datetime.now().strftime('%Y-%m-%d')} · {len(entries)} dokumen.*",
+        "",
+    ]
+    with open(INDEX_PATH, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    print(f"\033[32m✓ INDEX.md regenerated: {len(entries)} docs across {len(categories)} categories.\033[0m")
+
+
 def main():
     if len(sys.argv) < 2:
         print_help()
@@ -412,6 +519,8 @@ def main():
                         verify=parsed.verify, notes=parsed.notes, status=parsed.status, agent=parsed.agent)
     elif cmd == "review":
         print_review_template()
+    elif cmd == "index":
+        generate_index()
     elif cmd == "push":
         msg = sys.argv[2] if len(sys.argv) > 2 else "chore: update agent brain"
         agent = "AI Agent"
@@ -432,6 +541,7 @@ Usage:
   brain session set --project "X" --task "Y" --notes "Z"  Catat context sesi aktif
   brain session clear          Reset scratchpad sesi ke IDLE
   brain review                 Tampilkan format standar template Ready for Review
+  brain index                  Regenerasi INDEX.md dari frontmatter seluruh docs
   brain push "<commit-msg>"    Auto-archive [x], validasi, update timestamp, commit & push
 """)
 

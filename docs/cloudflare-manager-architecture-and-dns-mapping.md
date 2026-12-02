@@ -1,3 +1,12 @@
+---
+title: "Cloudflare Manager & DNS"
+description: "12 DNS subdomain untuk 2 domain."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [cloudflare, dns, domain]
+status: active
+updated: 2026-12-02
+---
+
 # Cloudflare Manager: Arsitektur, Kredensial & Pemetaan DNS
 
 Dokumentasi ini mencatat arsitektur terpadu manajemen Cloudflare pada domain **`abbas.my.id`** dan akun `alwiihsan50@gmail.com`.

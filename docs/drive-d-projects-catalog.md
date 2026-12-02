@@ -1,3 +1,12 @@
+---
+title: "Katalog Proyek Drive D"
+description: "Pemetaan 18 repositori aktif."
+category: "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow"
+tags: [proyek, katalog, repositori]
+status: active
+updated: 2026-12-02
+---
+
 # Katalog Proyek & Repositori Drive D:
 
 Dokumen ini berisi pemetaan lengkap seluruh proyek, repositori Git, lokasi direktori, remote URL, dan branch aktif yang ada di Drive `D:\`.

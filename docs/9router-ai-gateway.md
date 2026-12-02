@@ -1,3 +1,12 @@
+---
+title: "9Router AI Gateway"
+description: "Port 20128 + Headroom 8787."
+category: "⚡ 3. AI Tooling, Context Efficiency & Developer Workflow"
+tags: [router, ai-gateway, headroom]
+status: active
+updated: 2026-12-02
+---
+
 # 🌐 9Router - AI Routing Gateway & Token Saver
 
 9Router adalah smart AI proxy gateway lokal untuk me-route request coding assistant (Claude Code, Cursor, Antigravity, OpenCode, Cline, Codex, dll.) ke 40+ AI providers dengan fitur auto-fallback dan RTK (Request Token Keeper).

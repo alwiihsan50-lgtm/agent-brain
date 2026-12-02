@@ -1,3 +1,12 @@
+---
+title: "Protokol Notifikasi Selesai Tugas AI"
+description: "Dual-channel notif: desktop + Apple Push."
+category: "🌐 2. Infrastruktur, Server & Jaringan Remote"
+tags: [notifikasi, agent, apple-push]
+status: active
+updated: 2026-12-02
+---
+
 # 🔔 Protokol Mandat Notifikasi Penyelesaian Tugas (Agent Completion Notification)
 
 > 🔒 **Status: MANDAT SISTEM PERMANEN**

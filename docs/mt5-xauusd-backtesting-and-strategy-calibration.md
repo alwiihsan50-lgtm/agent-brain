@@ -1,3 +1,12 @@
+---
+title: "Kalibrasi Strategi XAUUSD M5"
+description: "Catatan kalibrasi parameter XAUUSD M5."
+category: "📈 1. Trading Kuantitatif & Algoritmik (MT5)"
+tags: [mt5, xauusd, backtest, kalibrasi]
+status: active
+updated: 2026-12-02
+---
+
 # 📈 Dokumentasi Strategi & Toolkit Backtest XAUUSD M5 (Gold Engine 2026)
 
 Dokumentasi komprehensif mengenai arsitektur strategi, temuan empiris kalibrasi 9 bulan (50.248 bar M5 YTD 2026), perbandingan parameter, dan toolkit CLI `xau-backtest` untuk eksekusi simulasi instan.
