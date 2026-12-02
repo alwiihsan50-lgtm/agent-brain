@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 BRAIN_DIR = "/home/cuker/agent-brain"
 README_PATH = os.path.join(BRAIN_DIR, "README.md")
+TASKS_PATH = os.path.join(BRAIN_DIR, "TASKS.md")
 SESSION_PATH = os.path.join(BRAIN_DIR, "ACTIVE_SESSION.md")
 ARCHIVE_PATH = os.path.join(BRAIN_DIR, "docs/history/completed-milestones-archive.md")
 
@@ -56,9 +57,9 @@ def print_health():
     print()
 
 def get_tasks_from_readme():
-    if not os.path.exists(README_PATH):
+    if not os.path.exists(TASKS_PATH):
         return []
-    with open(README_PATH, "r", encoding="utf-8") as f:
+    with open(TASKS_PATH, "r", encoding="utf-8") as f:
         content = f.read()
     
     # Match tasks under Work in Progress
@@ -79,7 +80,7 @@ def list_tasks():
     print("\n\033[1;34m=== 📋 Status Tugas Aktif (Work in Progress) ===\033[0m")
     tasks = get_tasks_from_readme()
     if not tasks:
-        print("  (Tidak ada tugas aktif di README.md)")
+        print("  (Tidak ada tugas aktif di TASKS.md)")
         return
     for i, t in enumerate(tasks, 1):
         if t.startswith("- [x]"):
@@ -92,11 +93,11 @@ def add_task(desc):
     if not desc:
         print("Error: Task description cannot be empty.")
         sys.exit(1)
-    if not os.path.exists(README_PATH):
-        print(f"Error: {README_PATH} not found.")
+    if not os.path.exists(TASKS_PATH):
+        print(f"Error: {TASKS_PATH} not found.")
         sys.exit(1)
     
-    with open(README_PATH, "r", encoding="utf-8") as f:
+    with open(TASKS_PATH, "r", encoding="utf-8") as f:
         lines = f.readlines()
     
     new_lines = []
@@ -111,7 +112,7 @@ def add_task(desc):
     if not inserted:
         new_lines.append("\n## 🚀 Status Tugas Aktif (Work in Progress)\n\n" + task_line)
         
-    with open(README_PATH, "w", encoding="utf-8") as f:
+    with open(TASKS_PATH, "w", encoding="utf-8") as f:
         f.writelines(new_lines)
     print(f"\033[32m✓ Task added:\033[0m {task_line.strip()}")
 
@@ -122,7 +123,7 @@ def complete_task(target, confirm=False):
         print("Jika USER sudah mengonfirmasi di chat, jalankan kembali dengan argumen: --confirm-user")
         sys.exit(1)
         
-    with open(README_PATH, "r", encoding="utf-8") as f:
+    with open(TASKS_PATH, "r", encoding="utf-8") as f:
         content = f.read()
         
     lines = content.splitlines()
@@ -147,7 +148,7 @@ def complete_task(target, confirm=False):
     updated_line = target_line.replace("- [ ]", "- [x]", 1)
     content = content.replace(target_line, updated_line, 1)
     
-    with open(README_PATH, "w", encoding="utf-8") as f:
+    with open(TASKS_PATH, "w", encoding="utf-8") as f:
         f.write(content)
     print(f"\033[32m✓ Task marked completed:\033[0m {updated_line}")
     auto_archive_tasks(keep_recent=2)
@@ -163,9 +164,9 @@ def get_current_date_id():
     return f"{now.day} {month_name} {now.year}"
 
 def auto_archive_tasks(keep_recent=2):
-    if not os.path.exists(README_PATH):
+    if not os.path.exists(TASKS_PATH):
         return 0
-    with open(README_PATH, "r", encoding="utf-8") as f:
+    with open(TASKS_PATH, "r", encoding="utf-8") as f:
         content = f.read()
 
     lines = content.splitlines()
@@ -219,7 +220,7 @@ def auto_archive_tasks(keep_recent=2):
     new_lines = lines[:wip_start] + cleaned_wip + lines[wip_end:]
     new_content = "\n".join(new_lines) + "\n"
 
-    with open(README_PATH, "w", encoding="utf-8") as f:
+    with open(TASKS_PATH, "w", encoding="utf-8") as f:
         f.write(new_content)
 
     # Append tasks_to_archive to ARCHIVE_PATH
@@ -246,7 +247,7 @@ def auto_archive_tasks(keep_recent=2):
     with open(ARCHIVE_PATH, "w", encoding="utf-8") as f:
         f.write(archive_content)
 
-    print(f"\033[32m✓ Auto-Archived {len(tasks_to_archive)} tasks to docs/history/ (menyisakan {keep_recent} task terakhir di README.md).\033[0m")
+    print(f"\033[32m✓ Auto-Archived {len(tasks_to_archive)} tasks to docs/history/ (menyisakan {keep_recent} task terakhir di TASKS.md).\033[0m")
     return len(tasks_to_archive)
 
 
@@ -413,7 +414,7 @@ def main():
         print_review_template()
     elif cmd == "push":
         msg = sys.argv[2] if len(sys.argv) > 2 else "chore: update agent brain"
-        agent = "Antigravity (Gemini 3.8 Flash)"
+        agent = "AI Agent"
         push_brain(msg, agent_name=agent)
     else:
         print_help()
@@ -423,7 +424,7 @@ def print_help():
 Usage:
   brain status                 Tampilkan tugas aktif, active session, dan health port
   brain health                 Cek status konektivitas seluruh reserved ports & endpoints
-  brain task list              Tampilkan daftar tugas (Work in Progress)
+  brain task list              Tampilkan daftar tugas (TASKS.md)
   brain task add "<deskripsi>" Tambah tugas baru berstatus [ ]
   brain task done <id|nama> --confirm-user   Tandai tugas selesai [x] (WAJIB konfirmasi user)
   brain archive [keep=2]       Arsipkan tugas [x] lama otomatis (default: sisakan 2 terakhir)

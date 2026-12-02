@@ -1,5 +1,7 @@
 # 📚 INDEKS DOKUMENTASI TERPUSAT AGENT-BRAIN (`docs/`)
 
+> ⤴️ **Master index kini di [`INDEX.md`](../INDEX.md) (root).** File ini dipertahankan untuk kompatibilitas — gunakan INDEX.md sebagai navigasi utama.
+
 > 🏛️ **Tujuan Direktori:**
 > Direktori ini menyimpan seluruh arsitektur kanonikal, spesifikasi teknis, protokol kuantitatif, dan panduan sistem lintas AI Agent di komputer ini.
 > Gunakan indeks terstruktur per kategori di bawah ini untuk menavigasi dokumen tanpa membebani *context window* utama.
