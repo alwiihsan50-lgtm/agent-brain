@@ -68,7 +68,7 @@
 | Dokumen | Deskripsi Inti |
 | :--- | :--- |
 | [Arsip Milestone Terdahulu](docs/history/completed-milestones-archive.md) 📦 | Log 200+ pekerjaan selesai tervalidasi USER. |
-| [Tugas Disisihkan (Parked Tasks)](docs/parked-tasks.md) | Tugas diparkir menunggu list prioritas baru. |
+| [Tugas Dibatalkan (Cancelled Tasks)](docs/parked-tasks.md) 📦 | Rekam 10 tugas yang dibatalkan atas instruksi USER 3 Des 2026. |
 
 ---
 *Dibuat oleh `brain index` · 2026-12-03 · 37 dokumen.*

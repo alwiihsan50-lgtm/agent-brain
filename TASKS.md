@@ -12,7 +12,7 @@
 
 - [x] **Cafe LAUNCH 30 Nov 2026 selesai: keluar mode review (demo-login dihapus produksi+repo, secret unset, demoLogin:false), 6 akun baru 1 per jenis peran sandi awal seragam pilihan USER (rotasi pasca-stabil), 495 order review dibersihkan (menu 49+foto UTUH), sequence order #1, backup cron harian 03:30 + restore teruji scratch (docs/BACKUP.md), web 1.23.0 commit a615f43/66c9d14; 6/6 login sandi + 10/10 UI + 0 CSP. SELESAI (konfirmasi USER 3 Des 2026); sisa uji printer → task terpisah (BLOCKED).**
 
-- 🅿️ **10 tugas belum-live DISISIHKAN atas instruksi USER (27 Nov 2026)** menunggu list prioritas baru — 6 Cafe + 4 Non-Cafe, status tetap `- [ ]`, tersimpan utuh di [docs/parked-tasks.md](docs/parked-tasks.md). (Backup otomatis dikembalikan ke aktif 28 Nov; helper printer thermal diaktifkan 28 Nov atas instruksi USER — device helper = tablet kasir, koneksi Bluetooth langsung.)
+- 🗑️ **10 tugas parked DIBATALKAN atas instruksi USER (3 Des 2026)** — 6 Cafe + 4 Non-Cafe, tidak akan dikerjakan; riwayat selengkapnya di [docs/parked-tasks.md](docs/parked-tasks.md).
 
 ---
 
