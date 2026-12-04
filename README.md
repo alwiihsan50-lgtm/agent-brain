@@ -43,4 +43,4 @@ Vault memori terpusat ala **Obsidian** untuk PC ini: markdown polos + link + met
 ---
 
 **Last Updated By:** AI Agent
-**Last Updated At:** 2026-12-03 01:25 WIB
+**Last Updated At:** 2026-12-04 15:52 WIB
