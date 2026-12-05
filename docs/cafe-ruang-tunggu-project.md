@@ -740,7 +740,7 @@ menu — FK menu.habis_diubah_oleh ON DELETE SET NULL).
 
 Permintaan USER: lakukan pola yang sama seperti SIMPKK-DIGITAL agar project
 Supabase Cafe (`svgbotpzgukqurwcrdqd`) tidak ter-pause karena 7 hari tanpa
-aktivitas kueri.
+aktivitas kueri. **Dua layer aktif.**
 
 - **Layer 1 — GitHub Actions (aktif):**
   `.github/workflows/supabase-keep-alive.yml` (commit `1bda178`, pushed ke `main`).
@@ -752,18 +752,20 @@ aktivitas kueri.
   `SUPABASE_URL` sudah ada). Run uji `47494231288` SUKSES 9 dtk:
   DB 401 `permission denied for function my_role` (query diproses engine),
   Auth 200, Storage 200.
-- **Layer 2 — Cloudflare Worker (kode siap, BELUM deploy):**
-  `/home/cuker/cafe-keepalive/` (`cafe-keepalive`, cron `0 2 * * *`, logika
-  identik SIMPKK). Deploy tertahan: `CLOUDFLARE_API_TOKEN` di
-  `~/.config/cloudflare/env` hanya punya izin zona/DNS (KV & Workers ditolak
-  "Authentication error") dan OAuth wrangler sudah kedaluwarsa
-  (2026-10-23). Butuh `wrangler login` interaktif atau token ber-scope
-  **Workers Scripts:Edit** → `npm run deploy`, target
-  `https://cafe-keepalive.alwiihsan50.workers.dev`.
+- **Layer 2 — Cloudflare Worker (aktif sejak 5 Des 2026):**
+  Worker `cafe-keepalive`, sumber `/home/cuker/cafe-keepalive/`, deploy via
+  `npm run deploy` (wrangler 4.124.0, OAuth `alwiihsan50@gmail.com`).
+  Cron trigger `0 2 * * *` (harian 09:00 WIB) terverifikasi di API
+  (`.../workers/scripts/cafe-keepalive/schedules`, created 2026-12-05T07:36:30Z).
+  Live health check: `https://cafe-keepalive.alwiihsan50.workers.dev`
+  → HTTP 200 `success:true`; DB 401/42501 (engine aktif), Auth 200, Storage 200.
+  Tidak terkena aturan auto-disable 60 hari GitHub → penjaga utama jangka panjang.
 - **Catatan risiko Layer 1:** GitHub mematikan schedule setelah repo 60 hari
-  tanpa aktivitas commit. Repo ini biasanya aktif (rilis web/APK), tapi bila
-  lama sepi jalankan `gh workflow enable "Supabase Keep-Alive"`. Worker
-  Cloudflare (Layer 2) menghilangkan risiko ini.
-- Verifikasi manual: `gh workflow run "supabase-keep-alive.yml" -R
-  alwiihsan50-lgtm/cafe-ruang-tunggu` lalu `gh run list
-  --workflow=supabase-keep-alive.yml -R alwiihsan50-lgtm/cafe-ruang-tunggu`.
+  tanpa aktivitas commit. Bila repo lama sepi, jalankan
+  `gh workflow enable "Supabase Keep-Alive"`; Layer 2 tetap jalan tanpa syarat.
+- Verifikasi manual:
+  ```bash
+  curl -s https://cafe-keepalive.alwiihsan50.workers.dev
+  gh workflow run "supabase-keep-alive.yml" -R alwiihsan50-lgtm/cafe-ruang-tunggu
+  gh run list --workflow=supabase-keep-alive.yml -R alwiihsan50-lgtm/cafe-ruang-tunggu
+  ```
