@@ -4,7 +4,7 @@ description: "POS kafe + Supabase (Auth/Realtime), 4 role, Vercel."
 category: "🏢 4. Ekosistem Platform Web Lembaga & Database"
 tags: [cafe, pos, supabase, vercel]
 status: active
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Dokumentasi Proyek: Cafe Ruang Tunggu (POS, Antrean & Menu)
@@ -735,3 +735,35 @@ menu — FK menu.habis_diubah_oleh ON DELETE SET NULL).
 - Konsekuensi: staf lain tidak bisa login sampai owner membuat akun mereka
   via Kelola Staf; relay helper wajib login ulang dengan ownerluthfi@.
 - Tidak ada perubahan kode/web (tanpa rilis).
+
+## 31. Keep-alive Supabase (5 Des 2026 — SIAP REVIEW, belum konfirmasi USER)
+
+Permintaan USER: lakukan pola yang sama seperti SIMPKK-DIGITAL agar project
+Supabase Cafe (`svgbotpzgukqurwcrdqd`) tidak ter-pause karena 7 hari tanpa
+aktivitas kueri.
+
+- **Layer 1 — GitHub Actions (aktif):**
+  `.github/workflows/supabase-keep-alive.yml` (commit `1bda178`, pushed ke `main`).
+  Jadwal harian `0 2 * * *` (09:00 WIB) + `workflow_dispatch`. Tiga target:
+  `GET /rest/v1/menu?select=id&limit=1` (memaksa PostgREST mengeksekusi engine
+  PostgreSQL; 401/42501 tetap dihitung aktif), `/auth/v1/settings`, dan
+  `/storage/v1/bucket`. Gagal keras (exit 1) bila HTTP 540 = project ter-pause.
+  Secret baru repo: `SUPABASE_ANON_KEY` (anon key publik dari `public/config.js`;
+  `SUPABASE_URL` sudah ada). Run uji `47494231288` SUKSES 9 dtk:
+  DB 401 `permission denied for function my_role` (query diproses engine),
+  Auth 200, Storage 200.
+- **Layer 2 — Cloudflare Worker (kode siap, BELUM deploy):**
+  `/home/cuker/cafe-keepalive/` (`cafe-keepalive`, cron `0 2 * * *`, logika
+  identik SIMPKK). Deploy tertahan: `CLOUDFLARE_API_TOKEN` di
+  `~/.config/cloudflare/env` hanya punya izin zona/DNS (KV & Workers ditolak
+  "Authentication error") dan OAuth wrangler sudah kedaluwarsa
+  (2026-10-23). Butuh `wrangler login` interaktif atau token ber-scope
+  **Workers Scripts:Edit** → `npm run deploy`, target
+  `https://cafe-keepalive.alwiihsan50.workers.dev`.
+- **Catatan risiko Layer 1:** GitHub mematikan schedule setelah repo 60 hari
+  tanpa aktivitas commit. Repo ini biasanya aktif (rilis web/APK), tapi bila
+  lama sepi jalankan `gh workflow enable "Supabase Keep-Alive"`. Worker
+  Cloudflare (Layer 2) menghilangkan risiko ini.
+- Verifikasi manual: `gh workflow run "supabase-keep-alive.yml" -R
+  alwiihsan50-lgtm/cafe-ruang-tunggu` lalu `gh run list
+  --workflow=supabase-keep-alive.yml -R alwiihsan50-lgtm/cafe-ruang-tunggu`.
